@@ -21,7 +21,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 #include "vm_local.h"
 
-//#define	DEBUG_VM
+#define	DEBUG_VM
 #ifdef DEBUG_VM
 static char	*opnames[256] = {
 	"OP_UNDEF", 
@@ -387,10 +387,55 @@ nextInstruction2:
 			return 0;
 		}
 
-		if ( programStack <= vm->stackBottom ) {
-			Com_Error( ERR_DROP, "VM stack overflow" );
-			return 0;
-		}
+		/*
+======================================================================
+Extra logging information to catch potential stack overflow pointers
+======================================================================
+*/
+
+if (programStack <= vm->stackBottom) {
+    // Open the log file in append mode
+    FILE *logFile = fopen("vm_error_log.txt", "a");
+    if (logFile) {
+        // Print the message in the same format as Com_Printf, but to the log file
+        fprintf(logFile, "VM Name: %s\n", vm->name);  // Print VM name if it exists
+        fprintf(logFile, "programStack: %08x, vm->stackBottom: %08x\n", programStack, vm->stackBottom);
+        fprintf(logFile, "profileSymbol->symName: %s\n", profileSymbol->symName);
+        fprintf(logFile, "vm->numSymbols: %d\n", vm->numSymbols);
+        fclose(logFile);
+    } else {
+        // If opening the file failed, print error to stderr
+        fprintf(stderr, "Error opening vm_error_log.txt for writing\n");
+    }
+
+    // Handle stack overflow, Quake 3 style logging with Com_Error
+    Com_Error(ERR_DROP, "VM stack overflow: programStack=%d, stackBottom=%d, Function: %s",
+              programStack, vm->stackBottom, __func__);
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 		if ( programStack & 3 ) {
 			Com_Error( ERR_DROP, "VM program stack misaligned" );

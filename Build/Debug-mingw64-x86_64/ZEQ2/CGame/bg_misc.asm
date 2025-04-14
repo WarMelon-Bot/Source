@@ -353,47 +353,31 @@ CALLV
 pop
 LABELV $48
 endproc BG_LerpQuadraticSplineDelta 32 4
+lit
+align 4
+LABELV $61
+byte 4 0
+byte 4 0
+byte 4 1065353216
 export BG_EvaluateTrajectory
-proc BG_EvaluateTrajectory 136 20
+code
+proc BG_EvaluateTrajectory 132 20
 ADDRFP4 4
 ADDRFP4 4
 INDIRP4
 ASGNP4
-ADDRLP4 24
+ADDRFP4 12
+ADDRFP4 12
+INDIRP4
+ASGNP4
+ADDRFP4 8
+INDIRI4
 ADDRFP4 4
 INDIRP4
-INDIRI4
-ASGNI4
-ADDRLP4 24
-INDIRI4
-CNSTI4 0
-LTI4 $50
-ADDRLP4 24
-INDIRI4
-CNSTI4 8
-GTI4 $50
-ADDRLP4 24
-INDIRI4
-CNSTI4 2
-LSHI4
-ADDRGP4 $90
+CNSTI4 4
 ADDP4
-INDIRP4
-JUMPV
-lit
-align 4
-LABELV $90
-address $53
-address $53
-address $54
-address $74
-address $73
-address $79
-address $80
-address $85
-address $54
-code
-LABELV $53
+INDIRI4
+GEI4 $50
 ADDRFP4 12
 INDIRP4
 ADDRFP4 4
@@ -402,9 +386,55 @@ CNSTI4 12
 ADDP4
 INDIRB
 ASGNB 12
-ADDRGP4 $51
+ADDRGP4 $49
 JUMPV
-LABELV $54
+LABELV $50
+ADDRLP4 24
+ADDRFP4 4
+INDIRP4
+INDIRI4
+ASGNI4
+ADDRLP4 24
+INDIRI4
+CNSTI4 0
+LTI4 $52
+ADDRLP4 24
+INDIRI4
+CNSTI4 8
+GTI4 $52
+ADDRLP4 24
+INDIRI4
+CNSTI4 2
+LSHI4
+ADDRGP4 $83
+ADDP4
+INDIRP4
+JUMPV
+lit
+align 4
+LABELV $83
+address $55
+address $55
+address $56
+address $67
+address $66
+address $72
+address $73
+address $78
+address $56
+code
+LABELV $55
+ADDRFP4 12
+INDIRP4
+ADDRFP4 4
+INDIRP4
+CNSTI4 12
+ADDP4
+INDIRB
+ASGNB 12
+ADDRGP4 $53
+JUMPV
+LABELV $56
 ADDRLP4 0
 CNSTF4 981668463
 ADDRFP4 8
@@ -477,263 +507,199 @@ ADDRFP4 4
 INDIRP4
 INDIRI4
 CNSTI4 8
-NEI4 $51
-ADDRFP4 4
-INDIRP4
-CNSTI4 24
-ADDP4
-ARGP4
-ADDRLP4 44
-ARGP4
-ADDRLP4 88
-ADDRGP4 VectorNormalize2
-CALLF4
-ASGNF4
-ADDRLP4 88
-INDIRF4
-CNSTF4 0
-NEF4 $57
-ADDRLP4 92
-CNSTF4 0
-ASGNF4
-ADDRLP4 44
-ADDRLP4 92
-INDIRF4
-ASGNF4
-ADDRLP4 44+4
-ADDRLP4 92
-INDIRF4
-ASGNF4
-ADDRLP4 44+8
-CNSTF4 1065353216
-ASGNF4
-LABELV $57
-ADDRFP4 4
-INDIRP4
-CNSTI4 24
-ADDP4
-ARGP4
-ADDRLP4 44+12
-ARGP4
-ADDRLP4 44+24
-ARGP4
-ADDRGP4 MakeNormalVectors
-CALLV
-pop
-ADDRLP4 44
-ARGP4
-ADDRLP4 0
-INDIRF4
-ARGF4
-ADDRGP4 RotateAroundDirection
-CALLV
-pop
-CNSTF4 1073741824
+NEI4 $53
 CNSTF4 1078530011
+CNSTF4 1073741824
 ADDRLP4 0
 INDIRF4
 MULF4
 MULF4
 ARGF4
-ADDRLP4 92
+ADDRLP4 52
 ADDRGP4 sin
 CALLF4
 ASGNF4
-ADDRLP4 80
-ADDRLP4 92
+ADDRLP4 44
+ADDRLP4 52
 INDIRF4
+ADDRFP4 4
+INDIRP4
+CNSTI4 8
+ADDP4
+INDIRI4
+CVIF4 4
+MULF4
 ASGNF4
-CNSTF4 1073741824
 CNSTF4 1078530011
-ADDRLP4 0
-INDIRF4
-MULF4
-MULF4
-ARGF4
-ADDRLP4 96
-ADDRGP4 cos
-CALLF4
-ASGNF4
 CNSTF4 1082130432
-CNSTF4 1078530011
 ADDRLP4 0
 INDIRF4
 MULF4
 MULF4
 ARGF4
-ADDRLP4 100
+ADDRLP4 56
 ADDRGP4 cos
 CALLF4
 ASGNF4
-ADDRLP4 84
+ADDRLP4 48
+ADDRLP4 56
+INDIRF4
+ADDRFP4 4
+INDIRP4
+CNSTI4 8
+ADDP4
+INDIRI4
+CVIF4 4
+MULF4
+ASGNF4
+ADDRLP4 8
+ADDRFP4 4
+INDIRP4
+CNSTI4 24
+ADDP4
+INDIRB
+ASGNB 12
+ADDRLP4 8
+ARGP4
+ADDRLP4 60
+ADDRGP4 VectorNormalize
+CALLF4
+ASGNF4
+ADDRLP4 60
+INDIRF4
+CNSTF4 0
+EQF4 $53
+ADDRLP4 64
+ADDRGP4 $61
+INDIRB
+ASGNB 12
+ADDRLP4 8
+ARGP4
+ADDRLP4 64
+ARGP4
+ADDRLP4 76
+ARGP4
+ADDRGP4 CrossProduct
+CALLV
+pop
+ADDRLP4 76
+ARGP4
+ADDRGP4 VectorNormalize
+CALLF4
+pop
+ADDRLP4 76
+ARGP4
+ADDRLP4 8
+ARGP4
+ADDRLP4 64
+ARGP4
+ADDRGP4 CrossProduct
+CALLV
+pop
+ADDRLP4 64
+ARGP4
+ADDRGP4 VectorNormalize
+CALLF4
+pop
+ADDRFP4 12
+INDIRP4
+ADDRFP4 12
+INDIRP4
+INDIRF4
+ADDRLP4 76
+INDIRF4
+ADDRLP4 44
+INDIRF4
+MULF4
+ADDF4
+ASGNF4
+ADDRLP4 92
+ADDRFP4 12
+INDIRP4
+CNSTI4 4
+ADDP4
+ASGNP4
+ADDRLP4 92
+INDIRP4
+ADDRLP4 92
+INDIRP4
+INDIRF4
+ADDRLP4 76+4
+INDIRF4
+ADDRLP4 44
+INDIRF4
+MULF4
+ADDF4
+ASGNF4
 ADDRLP4 96
-INDIRF4
-ADDRLP4 80
-INDIRF4
-SUBF4
-ADDRLP4 100
-INDIRF4
-ADDF4
-ASGNF4
-ADDRLP4 104
 ADDRFP4 12
-INDIRP4
-ASGNP4
-ADDRLP4 104
-INDIRP4
-ADDRLP4 104
-INDIRP4
-INDIRF4
-ADDRLP4 44+12
-INDIRF4
-ADDRFP4 4
 INDIRP4
 CNSTI4 8
 ADDP4
-INDIRI4
-CVIF4 4
-ADDRLP4 80
+ASGNP4
+ADDRLP4 96
+INDIRP4
+ADDRLP4 96
+INDIRP4
 INDIRF4
-MULF4
+ADDRLP4 76+8
+INDIRF4
+ADDRLP4 44
+INDIRF4
 MULF4
 ADDF4
 ASGNF4
-ADDRLP4 108
+ADDRFP4 12
+INDIRP4
+ADDRFP4 12
+INDIRP4
+INDIRF4
+ADDRLP4 64
+INDIRF4
+ADDRLP4 48
+INDIRF4
+MULF4
+ADDF4
+ASGNF4
+ADDRLP4 104
 ADDRFP4 12
 INDIRP4
 CNSTI4 4
 ADDP4
 ASGNP4
+ADDRLP4 104
+INDIRP4
+ADDRLP4 104
+INDIRP4
+INDIRF4
+ADDRLP4 64+4
+INDIRF4
+ADDRLP4 48
+INDIRF4
+MULF4
+ADDF4
+ASGNF4
+ADDRLP4 108
+ADDRFP4 12
+INDIRP4
+CNSTI4 8
+ADDP4
+ASGNP4
 ADDRLP4 108
 INDIRP4
 ADDRLP4 108
 INDIRP4
 INDIRF4
-ADDRLP4 44+12+4
+ADDRLP4 64+8
 INDIRF4
-ADDRFP4 4
-INDIRP4
-CNSTI4 8
-ADDP4
-INDIRI4
-CVIF4 4
-ADDRLP4 80
+ADDRLP4 48
 INDIRF4
-MULF4
 MULF4
 ADDF4
 ASGNF4
-ADDRLP4 112
-CNSTI4 8
-ASGNI4
-ADDRLP4 116
-ADDRFP4 12
-INDIRP4
-ADDRLP4 112
-INDIRI4
-ADDP4
-ASGNP4
-ADDRLP4 116
-INDIRP4
-ADDRLP4 116
-INDIRP4
-INDIRF4
-ADDRLP4 44+12+8
-INDIRF4
-ADDRFP4 4
-INDIRP4
-ADDRLP4 112
-INDIRI4
-ADDP4
-INDIRI4
-CVIF4 4
-ADDRLP4 80
-INDIRF4
-MULF4
-MULF4
-ADDF4
-ASGNF4
-ADDRLP4 120
-ADDRFP4 12
-INDIRP4
-ASGNP4
-ADDRLP4 120
-INDIRP4
-ADDRLP4 120
-INDIRP4
-INDIRF4
-ADDRLP4 44+24
-INDIRF4
-ADDRFP4 4
-INDIRP4
-CNSTI4 8
-ADDP4
-INDIRI4
-CVIF4 4
-ADDRLP4 84
-INDIRF4
-MULF4
-MULF4
-ADDF4
-ASGNF4
-ADDRLP4 124
-ADDRFP4 12
-INDIRP4
-CNSTI4 4
-ADDP4
-ASGNP4
-ADDRLP4 124
-INDIRP4
-ADDRLP4 124
-INDIRP4
-INDIRF4
-ADDRLP4 44+24+4
-INDIRF4
-ADDRFP4 4
-INDIRP4
-CNSTI4 8
-ADDP4
-INDIRI4
-CVIF4 4
-ADDRLP4 84
-INDIRF4
-MULF4
-MULF4
-ADDF4
-ASGNF4
-ADDRLP4 128
-CNSTI4 8
-ASGNI4
-ADDRLP4 132
-ADDRFP4 12
-INDIRP4
-ADDRLP4 128
-INDIRI4
-ADDP4
-ASGNP4
-ADDRLP4 132
-INDIRP4
-ADDRLP4 132
-INDIRP4
-INDIRF4
-ADDRLP4 44+24+8
-INDIRF4
-ADDRFP4 4
-INDIRP4
-ADDRLP4 128
-INDIRI4
-ADDP4
-INDIRI4
-CVIF4 4
-ADDRLP4 84
-INDIRF4
-MULF4
-MULF4
-ADDF4
-ASGNF4
-ADDRGP4 $51
+ADDRGP4 $53
 JUMPV
-LABELV $73
+LABELV $66
 ADDRLP4 0
 ADDRFP4 8
 INDIRI4
@@ -822,9 +788,9 @@ INDIRF4
 MULF4
 ADDF4
 ASGNF4
-ADDRGP4 $51
+ADDRGP4 $53
 JUMPV
-LABELV $74
+LABELV $67
 ADDRFP4 8
 INDIRI4
 ADDRFP4 4
@@ -838,7 +804,7 @@ CNSTI4 8
 ADDP4
 INDIRI4
 ADDI4
-LEI4 $75
+LEI4 $68
 ADDRFP4 8
 ADDRFP4 4
 INDIRP4
@@ -852,7 +818,7 @@ ADDP4
 INDIRI4
 ADDI4
 ASGNI4
-LABELV $75
+LABELV $68
 ADDRLP4 0
 CNSTF4 981668463
 ADDRFP4 8
@@ -869,11 +835,11 @@ ASGNF4
 ADDRLP4 0
 INDIRF4
 CNSTF4 0
-GEF4 $77
+GEF4 $70
 ADDRLP4 0
 CNSTF4 0
 ASGNF4
-LABELV $77
+LABELV $70
 ADDRFP4 12
 INDIRP4
 ADDRFP4 4
@@ -929,9 +895,9 @@ INDIRF4
 MULF4
 ADDF4
 ASGNF4
-ADDRGP4 $51
+ADDRGP4 $53
 JUMPV
-LABELV $79
+LABELV $72
 ADDRLP4 0
 CNSTF4 981668463
 ADDRFP4 8
@@ -1024,9 +990,9 @@ INDIRF4
 MULF4
 SUBF4
 ASGNF4
-ADDRGP4 $51
+ADDRGP4 $53
 JUMPV
-LABELV $80
+LABELV $73
 ADDRLP4 0
 CNSTF4 981668463
 ADDRFP4 8
@@ -1074,7 +1040,7 @@ ASGNF4
 ADDRLP4 4
 INDIRF4
 CNSTF4 0
-GEF4 $81
+GEF4 $74
 ADDRLP4 0
 ADDRLP4 20
 INDIRF4
@@ -1087,7 +1053,7 @@ INDIRI4
 CVIF4 4
 DIVF4
 ASGNF4
-LABELV $81
+LABELV $74
 ADDRLP4 112
 ADDRLP4 0
 INDIRF4
@@ -1154,13 +1120,9 @@ INDIRF4
 MULF4
 ADDF4
 ASGNF4
-ADDRLP4 116
 ADDRFP4 12
 INDIRP4
-ASGNP4
-ADDRLP4 116
-INDIRP4
-ADDRLP4 116
+ADDRFP4 12
 INDIRP4
 INDIRF4
 ADDRFP4 4
@@ -1215,17 +1177,17 @@ INDIRF4
 MULF4
 ADDF4
 ASGNF4
-ADDRGP4 $51
+ADDRGP4 $53
 JUMPV
-LABELV $85
+LABELV $78
 ADDRFP4 0
 INDIRP4
 CVPU4 4
 CNSTU4 0
-NEU4 $86
+NEU4 $79
 CNSTI4 1
 ARGI4
-ADDRGP4 $88
+ADDRGP4 $81
 ARGP4
 ADDRFP4 4
 INDIRP4
@@ -1236,9 +1198,9 @@ ARGI4
 ADDRGP4 Com_Error
 CALLV
 pop
-ADDRGP4 $51
+ADDRGP4 $53
 JUMPV
-LABELV $86
+LABELV $79
 ADDRLP4 0
 CNSTF4 1065353216
 ADDRFP4 8
@@ -1283,25 +1245,23 @@ ARGP4
 ADDRGP4 BG_LerpQuadraticSpline
 CALLV
 pop
-ADDRGP4 $51
+ADDRGP4 $53
 JUMPV
-LABELV $50
+LABELV $52
 CNSTI4 1
 ARGI4
-ADDRGP4 $89
+ADDRGP4 $82
 ARGP4
 ADDRFP4 4
 INDIRP4
-CNSTI4 4
-ADDP4
 INDIRI4
 ARGI4
 ADDRGP4 Com_Error
 CALLV
 pop
-LABELV $51
+LABELV $53
 LABELV $49
-endproc BG_EvaluateTrajectory 136 20
+endproc BG_EvaluateTrajectory 132 20
 export BG_EvaluateTrajectoryDelta
 proc BG_EvaluateTrajectoryDelta 104 20
 ADDRFP4 4
@@ -1316,33 +1276,33 @@ ASGNI4
 ADDRLP4 20
 INDIRI4
 CNSTI4 0
-LTI4 $92
+LTI4 $85
 ADDRLP4 20
 INDIRI4
 CNSTI4 8
-GTI4 $92
+GTI4 $85
 ADDRLP4 20
 INDIRI4
 CNSTI4 2
 LSHI4
-ADDRGP4 $117
+ADDRGP4 $110
 ADDP4
 INDIRP4
 JUMPV
 lit
 align 4
-LABELV $117
+LABELV $110
+address $88
+address $88
+address $89
+address $91
+address $90
+address $94
 address $95
-address $95
-address $96
-address $98
-address $97
-address $101
-address $102
-address $113
-address $96
+address $106
+address $89
 code
-LABELV $95
+LABELV $88
 ADDRLP4 28
 ADDRFP4 12
 INDIRP4
@@ -1369,9 +1329,9 @@ INDIRP4
 ADDRLP4 32
 INDIRF4
 ASGNF4
-ADDRGP4 $93
+ADDRGP4 $86
 JUMPV
-LABELV $96
+LABELV $89
 ADDRFP4 12
 INDIRP4
 ADDRFP4 4
@@ -1380,9 +1340,9 @@ CNSTI4 24
 ADDP4
 INDIRB
 ASGNB 12
-ADDRGP4 $93
+ADDRGP4 $86
 JUMPV
-LABELV $97
+LABELV $90
 ADDRLP4 0
 ADDRFP4 8
 INDIRI4
@@ -1459,9 +1419,9 @@ ADDRLP4 16
 INDIRF4
 MULF4
 ASGNF4
-ADDRGP4 $93
+ADDRGP4 $86
 JUMPV
-LABELV $98
+LABELV $91
 ADDRFP4 8
 INDIRI4
 ADDRFP4 4
@@ -1475,7 +1435,7 @@ CNSTI4 8
 ADDP4
 INDIRI4
 ADDI4
-LEI4 $99
+LEI4 $92
 ADDRLP4 48
 ADDRFP4 12
 INDIRP4
@@ -1502,9 +1462,9 @@ INDIRP4
 ADDRLP4 52
 INDIRF4
 ASGNF4
-ADDRGP4 $91
+ADDRGP4 $84
 JUMPV
-LABELV $99
+LABELV $92
 ADDRFP4 12
 INDIRP4
 ADDRFP4 4
@@ -1513,9 +1473,9 @@ CNSTI4 24
 ADDP4
 INDIRB
 ASGNB 12
-ADDRGP4 $93
+ADDRGP4 $86
 JUMPV
-LABELV $101
+LABELV $94
 ADDRLP4 0
 CNSTF4 981668463
 ADDRFP4 8
@@ -1554,9 +1514,9 @@ INDIRF4
 MULF4
 SUBF4
 ASGNF4
-ADDRGP4 $93
+ADDRGP4 $86
 JUMPV
-LABELV $102
+LABELV $95
 ADDRLP4 0
 CNSTF4 981668463
 ADDRFP4 8
@@ -1604,7 +1564,7 @@ ASGNF4
 ADDRLP4 16
 INDIRF4
 CNSTF4 0
-GEF4 $103
+GEF4 $96
 ADDRLP4 64
 CNSTF4 0
 ASGNF4
@@ -1619,9 +1579,9 @@ ASGNF4
 ADDRLP4 4+8
 CNSTF4 0
 ASGNF4
-ADDRGP4 $104
+ADDRGP4 $97
 JUMPV
-LABELV $103
+LABELV $96
 ADDRLP4 64
 ADDRFP4 4
 INDIRP4
@@ -1657,7 +1617,7 @@ INDIRI4
 CVIF4 4
 MULF4
 ASGNF4
-LABELV $104
+LABELV $97
 ADDRFP4 12
 INDIRP4
 ADDRFP4 4
@@ -1704,17 +1664,17 @@ INDIRF4
 MULF4
 ADDF4
 ASGNF4
-ADDRGP4 $93
+ADDRGP4 $86
 JUMPV
-LABELV $113
+LABELV $106
 ADDRFP4 0
 INDIRP4
 CVPU4 4
 CNSTU4 0
-NEU4 $114
+NEU4 $107
 CNSTI4 1
 ARGI4
-ADDRGP4 $88
+ADDRGP4 $81
 ARGP4
 ADDRFP4 4
 INDIRP4
@@ -1725,9 +1685,9 @@ ARGI4
 ADDRGP4 Com_Error
 CALLV
 pop
-ADDRGP4 $93
+ADDRGP4 $86
 JUMPV
-LABELV $114
+LABELV $107
 ADDRLP4 0
 CNSTF4 1065353216
 ADDRFP4 8
@@ -1890,12 +1850,12 @@ CVIF4 4
 DIVF4
 MULF4
 ASGNF4
-ADDRGP4 $93
+ADDRGP4 $86
 JUMPV
-LABELV $92
+LABELV $85
 CNSTI4 1
 ARGI4
-ADDRGP4 $116
+ADDRGP4 $109
 ARGP4
 ADDRFP4 4
 INDIRP4
@@ -1906,13 +1866,20 @@ ARGI4
 ADDRGP4 Com_Error
 CALLV
 pop
-LABELV $93
-LABELV $91
+LABELV $86
+LABELV $84
 endproc BG_EvaluateTrajectoryDelta 104 20
 data
 export eventnames
 align 4
 LABELV eventnames
+address $111
+address $112
+address $113
+address $114
+address $115
+address $116
+address $117
 address $118
 address $119
 address $120
@@ -1966,16 +1933,9 @@ address $167
 address $168
 address $169
 address $170
+address $152
 address $171
 address $172
-address $173
-address $174
-address $175
-address $176
-address $177
-address $159
-address $178
-address $179
 export BG_AddPredictableEventToPlayerstate
 code
 proc BG_AddPredictableEventToPlayerstate 12 0
@@ -2031,7 +1991,7 @@ INDIRI4
 CNSTI4 1
 ADDI4
 ASGNI4
-LABELV $180
+LABELV $173
 endproc BG_AddPredictableEventToPlayerstate 12 0
 export BG_TouchJumpPad
 proc BG_TouchJumpPad 28 12
@@ -2049,10 +2009,10 @@ CNSTI4 4
 ADDP4
 INDIRI4
 CNSTI4 0
-EQI4 $182
-ADDRGP4 $181
+EQI4 $175
+ADDRGP4 $174
 JUMPV
-LABELV $182
+LABELV $175
 ADDRFP4 0
 INDIRP4
 CNSTI4 1592
@@ -2061,7 +2021,7 @@ INDIRI4
 ADDRFP4 4
 INDIRP4
 INDIRI4
-EQI4 $184
+EQI4 $177
 ADDRFP4 4
 INDIRP4
 CNSTI4 104
@@ -2093,17 +2053,17 @@ ASGNF4
 ADDRLP4 12
 INDIRF4
 CNSTF4 1110704128
-GEF4 $186
+GEF4 $179
 ADDRLP4 16
 CNSTI4 0
 ASGNI4
-ADDRGP4 $187
+ADDRGP4 $180
 JUMPV
-LABELV $186
+LABELV $179
 ADDRLP4 16
 CNSTI4 1
 ASGNI4
-LABELV $187
+LABELV $180
 CNSTI4 13
 ARGI4
 ADDRLP4 16
@@ -2115,7 +2075,7 @@ ARGP4
 ADDRGP4 BG_AddPredictableEventToPlayerstate
 CALLV
 pop
-LABELV $184
+LABELV $177
 ADDRFP4 0
 INDIRP4
 CNSTI4 1592
@@ -2144,7 +2104,7 @@ CNSTI4 104
 ADDP4
 INDIRB
 ASGNB 12
-LABELV $181
+LABELV $174
 endproc BG_TouchJumpPad 28 12
 export BG_PlayerStateToEntityState
 proc BG_PlayerStateToEntityState 52 0
@@ -2171,28 +2131,28 @@ ASGNI4
 ADDRLP4 8
 INDIRI4
 CNSTI4 5
-EQI4 $191
+EQI4 $184
 ADDRLP4 8
 INDIRI4
 CNSTI4 2
-NEI4 $189
-LABELV $191
+NEI4 $182
+LABELV $184
 ADDRFP4 4
 INDIRP4
 CNSTI4 4
 ADDP4
 CNSTI4 10
 ASGNI4
-ADDRGP4 $190
+ADDRGP4 $183
 JUMPV
-LABELV $189
+LABELV $182
 ADDRFP4 4
 INDIRP4
 CNSTI4 4
 ADDP4
 CNSTI4 1
 ASGNI4
-LABELV $190
+LABELV $183
 ADDRFP4 4
 INDIRP4
 ADDRFP4 0
@@ -2220,7 +2180,7 @@ ASGNB 12
 ADDRFP4 8
 INDIRI4
 CNSTI4 0
-EQI4 $192
+EQI4 $185
 ADDRLP4 12
 ADDRFP4 4
 INDIRP4
@@ -2263,7 +2223,7 @@ INDIRF4
 CVFI4 4
 CVIF4 4
 ASGNF4
-LABELV $192
+LABELV $185
 ADDRFP4 4
 INDIRP4
 CNSTI4 36
@@ -2303,11 +2263,11 @@ ASGNI4
 ADDRLP4 16
 INDIRI4
 CNSTI4 2
-EQI4 $194
+EQI4 $187
 ADDRLP4 16
 INDIRI4
 CNSTI4 5
-EQI4 $194
+EQI4 $187
 ADDRLP4 20
 ADDRFP4 0
 INDIRP4
@@ -2324,28 +2284,28 @@ CNSTI4 65536
 BANDI4
 ADDRLP4 24
 INDIRI4
-NEI4 $194
+NEI4 $187
 ADDRLP4 20
 INDIRI4
 CNSTI4 32768
 BANDI4
 ADDRLP4 24
 INDIRI4
-NEI4 $194
+NEI4 $187
 ADDRLP4 20
 INDIRI4
 CNSTI4 262144
 BANDI4
 ADDRLP4 24
 INDIRI4
-NEI4 $194
+NEI4 $187
 ADDRLP4 20
 INDIRI4
 CNSTI4 8
 BANDI4
 ADDRLP4 24
 INDIRI4
-NEI4 $194
+NEI4 $187
 ADDRFP4 4
 INDIRP4
 CNSTI4 60
@@ -2359,7 +2319,7 @@ ASGNB 12
 ADDRFP4 8
 INDIRI4
 CNSTI4 0
-EQI4 $196
+EQI4 $189
 ADDRLP4 28
 ADDRFP4 4
 INDIRP4
@@ -2402,8 +2362,8 @@ INDIRF4
 CVFI4 4
 CVIF4 4
 ASGNF4
-LABELV $196
-LABELV $194
+LABELV $189
+LABELV $187
 ADDRFP4 4
 INDIRP4
 CNSTI4 132
@@ -2461,7 +2421,7 @@ CNSTI4 124
 ADDP4
 INDIRI4
 CNSTI4 0
-EQI4 $198
+EQI4 $191
 ADDRFP4 4
 INDIRP4
 CNSTI4 216
@@ -2482,9 +2442,9 @@ CNSTI4 128
 ADDP4
 INDIRI4
 ASGNI4
-ADDRGP4 $199
+ADDRGP4 $192
 JUMPV
-LABELV $198
+LABELV $191
 ADDRFP4 0
 INDIRP4
 CNSTI4 1620
@@ -2495,7 +2455,7 @@ INDIRP4
 CNSTI4 104
 ADDP4
 INDIRI4
-GEI4 $200
+GEI4 $193
 ADDRFP4 0
 INDIRP4
 CNSTI4 1620
@@ -2508,7 +2468,7 @@ ADDP4
 INDIRI4
 CNSTI4 2
 SUBI4
-GEI4 $202
+GEI4 $195
 ADDRFP4 0
 INDIRP4
 CNSTI4 1620
@@ -2521,7 +2481,7 @@ INDIRI4
 CNSTI4 2
 SUBI4
 ASGNI4
-LABELV $202
+LABELV $195
 ADDRLP4 44
 ADDRFP4 0
 INDIRP4
@@ -2587,8 +2547,8 @@ INDIRI4
 CNSTI4 1
 ADDI4
 ASGNI4
-LABELV $200
-LABELV $199
+LABELV $193
+LABELV $192
 ADDRFP4 4
 INDIRP4
 CNSTI4 232
@@ -2688,7 +2648,7 @@ ASGNI4
 ADDRLP4 0
 CNSTI4 0
 ASGNI4
-LABELV $204
+LABELV $197
 ADDRLP4 0
 INDIRI4
 CNSTI4 2
@@ -2700,7 +2660,7 @@ ADDP4
 ADDP4
 INDIRI4
 CNSTI4 0
-EQI4 $208
+EQI4 $201
 ADDRLP4 32
 ADDRFP4 4
 INDIRP4
@@ -2718,8 +2678,8 @@ INDIRI4
 LSHI4
 BORI4
 ASGNI4
-LABELV $208
-LABELV $205
+LABELV $201
+LABELV $198
 ADDRLP4 0
 ADDRLP4 0
 INDIRI4
@@ -2729,7 +2689,7 @@ ASGNI4
 ADDRLP4 0
 INDIRI4
 CNSTI4 8
-LTI4 $204
+LTI4 $197
 ADDRFP4 4
 INDIRP4
 CNSTI4 192
@@ -2750,7 +2710,7 @@ CNSTI4 1584
 ADDP4
 INDIRI4
 ASGNI4
-LABELV $188
+LABELV $181
 endproc BG_PlayerStateToEntityState 52 0
 import trap_Cvar_VariableStringBuffer
 import BG_IntMergeBits
@@ -2948,7 +2908,7 @@ import srand
 import qsort
 lit
 align 1
-LABELV $179
+LABELV $172
 byte 1 69
 byte 1 86
 byte 1 95
@@ -2963,7 +2923,7 @@ byte 1 68
 byte 1 69
 byte 1 0
 align 1
-LABELV $178
+LABELV $171
 byte 1 69
 byte 1 86
 byte 1 95
@@ -2979,7 +2939,7 @@ byte 1 78
 byte 1 68
 byte 1 0
 align 1
-LABELV $177
+LABELV $170
 byte 1 69
 byte 1 86
 byte 1 95
@@ -2997,7 +2957,7 @@ byte 1 82
 byte 1 84
 byte 1 0
 align 1
-LABELV $176
+LABELV $169
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3019,7 +2979,7 @@ byte 1 78
 byte 1 68
 byte 1 0
 align 1
-LABELV $175
+LABELV $168
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3035,7 +2995,7 @@ byte 1 78
 byte 1 69
 byte 1 0
 align 1
-LABELV $174
+LABELV $167
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3050,7 +3010,7 @@ byte 1 85
 byte 1 77
 byte 1 0
 align 1
-LABELV $173
+LABELV $166
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3064,7 +3024,7 @@ byte 1 82
 byte 1 89
 byte 1 0
 align 1
-LABELV $172
+LABELV $165
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3080,7 +3040,7 @@ byte 1 85
 byte 1 83
 byte 1 0
 align 1
-LABELV $171
+LABELV $164
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3092,7 +3052,7 @@ byte 1 72
 byte 1 51
 byte 1 0
 align 1
-LABELV $170
+LABELV $163
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3104,7 +3064,7 @@ byte 1 72
 byte 1 50
 byte 1 0
 align 1
-LABELV $169
+LABELV $162
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3116,7 +3076,7 @@ byte 1 72
 byte 1 49
 byte 1 0
 align 1
-LABELV $168
+LABELV $161
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3125,247 +3085,127 @@ byte 1 69
 byte 1 65
 byte 1 84
 byte 1 72
-byte 1 0
-align 1
-LABELV $167
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 80
-byte 1 65
-byte 1 73
-byte 1 78
-byte 1 0
-align 1
-LABELV $166
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 71
-byte 1 76
-byte 1 79
-byte 1 66
-byte 1 65
-byte 1 76
-byte 1 95
-byte 1 83
-byte 1 79
-byte 1 85
-byte 1 78
-byte 1 68
-byte 1 0
-align 1
-LABELV $165
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 71
-byte 1 69
-byte 1 78
-byte 1 69
-byte 1 82
-byte 1 65
-byte 1 76
-byte 1 95
-byte 1 83
-byte 1 79
-byte 1 85
-byte 1 78
-byte 1 68
-byte 1 0
-align 1
-LABELV $164
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 80
-byte 1 76
-byte 1 65
-byte 1 89
-byte 1 69
-byte 1 82
-byte 1 95
-byte 1 84
-byte 1 69
-byte 1 76
-byte 1 69
-byte 1 80
-byte 1 79
-byte 1 82
-byte 1 84
-byte 1 95
-byte 1 79
-byte 1 85
-byte 1 84
-byte 1 0
-align 1
-LABELV $163
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 80
-byte 1 76
-byte 1 65
-byte 1 89
-byte 1 69
-byte 1 82
-byte 1 95
-byte 1 84
-byte 1 69
-byte 1 76
-byte 1 69
-byte 1 80
-byte 1 79
-byte 1 82
-byte 1 84
-byte 1 95
-byte 1 73
-byte 1 78
-byte 1 0
-align 1
-LABELV $162
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 68
-byte 1 82
-byte 1 65
-byte 1 73
-byte 1 78
-byte 1 0
-align 1
-LABELV $161
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 90
-byte 1 65
-byte 1 78
-byte 1 90
-byte 1 79
-byte 1 75
-byte 1 69
-byte 1 78
-byte 1 95
-byte 1 83
-byte 1 84
-byte 1 65
-byte 1 82
-byte 1 84
 byte 1 0
 align 1
 LABELV $160
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 90
+byte 1 80
 byte 1 65
+byte 1 73
 byte 1 78
-byte 1 90
-byte 1 79
-byte 1 75
-byte 1 69
-byte 1 78
-byte 1 95
-byte 1 69
-byte 1 78
-byte 1 68
 byte 1 0
 align 1
 LABELV $159
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 77
-byte 1 69
+byte 1 71
 byte 1 76
-byte 1 69
-byte 1 69
+byte 1 79
+byte 1 66
+byte 1 65
+byte 1 76
 byte 1 95
-byte 1 67
-byte 1 72
-byte 1 69
-byte 1 67
-byte 1 75
+byte 1 83
+byte 1 79
+byte 1 85
+byte 1 78
+byte 1 68
 byte 1 0
 align 1
 LABELV $158
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 77
+byte 1 71
 byte 1 69
+byte 1 78
+byte 1 69
+byte 1 82
+byte 1 65
 byte 1 76
-byte 1 69
-byte 1 69
 byte 1 95
 byte 1 83
-byte 1 84
+byte 1 79
 byte 1 85
 byte 1 78
+byte 1 68
 byte 1 0
 align 1
 LABELV $157
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 77
+byte 1 80
+byte 1 76
+byte 1 65
+byte 1 89
+byte 1 69
+byte 1 82
+byte 1 95
+byte 1 84
 byte 1 69
 byte 1 76
 byte 1 69
-byte 1 69
-byte 1 95
-byte 1 75
-byte 1 78
+byte 1 80
 byte 1 79
-byte 1 67
-byte 1 75
-byte 1 66
-byte 1 65
-byte 1 67
-byte 1 75
+byte 1 82
+byte 1 84
+byte 1 95
+byte 1 79
+byte 1 85
+byte 1 84
 byte 1 0
 align 1
 LABELV $156
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 77
+byte 1 80
+byte 1 76
+byte 1 65
+byte 1 89
+byte 1 69
+byte 1 82
+byte 1 95
+byte 1 84
 byte 1 69
 byte 1 76
 byte 1 69
-byte 1 69
-byte 1 95
-byte 1 83
 byte 1 80
-byte 1 69
-byte 1 69
-byte 1 68
+byte 1 79
+byte 1 82
+byte 1 84
+byte 1 95
+byte 1 73
+byte 1 78
 byte 1 0
 align 1
 LABELV $155
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 66
+byte 1 68
+byte 1 82
 byte 1 65
-byte 1 76
-byte 1 76
-byte 1 70
-byte 1 76
 byte 1 73
-byte 1 80
+byte 1 78
 byte 1 0
 align 1
 LABELV $154
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 66
+byte 1 90
+byte 1 65
+byte 1 78
+byte 1 90
 byte 1 79
-byte 1 79
-byte 1 83
-byte 1 84
+byte 1 75
+byte 1 69
+byte 1 78
 byte 1 95
 byte 1 83
 byte 1 84
@@ -3378,6 +3218,126 @@ LABELV $153
 byte 1 69
 byte 1 86
 byte 1 95
+byte 1 90
+byte 1 65
+byte 1 78
+byte 1 90
+byte 1 79
+byte 1 75
+byte 1 69
+byte 1 78
+byte 1 95
+byte 1 69
+byte 1 78
+byte 1 68
+byte 1 0
+align 1
+LABELV $152
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 77
+byte 1 69
+byte 1 76
+byte 1 69
+byte 1 69
+byte 1 95
+byte 1 67
+byte 1 72
+byte 1 69
+byte 1 67
+byte 1 75
+byte 1 0
+align 1
+LABELV $151
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 77
+byte 1 69
+byte 1 76
+byte 1 69
+byte 1 69
+byte 1 95
+byte 1 83
+byte 1 84
+byte 1 85
+byte 1 78
+byte 1 0
+align 1
+LABELV $150
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 77
+byte 1 69
+byte 1 76
+byte 1 69
+byte 1 69
+byte 1 95
+byte 1 75
+byte 1 78
+byte 1 79
+byte 1 67
+byte 1 75
+byte 1 66
+byte 1 65
+byte 1 67
+byte 1 75
+byte 1 0
+align 1
+LABELV $149
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 77
+byte 1 69
+byte 1 76
+byte 1 69
+byte 1 69
+byte 1 95
+byte 1 83
+byte 1 80
+byte 1 69
+byte 1 69
+byte 1 68
+byte 1 0
+align 1
+LABELV $148
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 66
+byte 1 65
+byte 1 76
+byte 1 76
+byte 1 70
+byte 1 76
+byte 1 73
+byte 1 80
+byte 1 0
+align 1
+LABELV $147
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 66
+byte 1 79
+byte 1 79
+byte 1 83
+byte 1 84
+byte 1 95
+byte 1 83
+byte 1 84
+byte 1 65
+byte 1 82
+byte 1 84
+byte 1 0
+align 1
+LABELV $146
+byte 1 69
+byte 1 86
+byte 1 95
 byte 1 80
 byte 1 79
 byte 1 87
@@ -3396,7 +3356,7 @@ byte 1 82
 byte 1 84
 byte 1 0
 align 1
-LABELV $152
+LABELV $145
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3417,7 +3377,7 @@ byte 1 82
 byte 1 84
 byte 1 0
 align 1
-LABELV $151
+LABELV $144
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3436,7 +3396,7 @@ byte 1 82
 byte 1 84
 byte 1 0
 align 1
-LABELV $150
+LABELV $143
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3450,7 +3410,7 @@ byte 1 69
 byte 1 82
 byte 1 0
 align 1
-LABELV $149
+LABELV $142
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3464,7 +3424,7 @@ byte 1 87
 byte 1 78
 byte 1 0
 align 1
-LABELV $148
+LABELV $141
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3476,7 +3436,7 @@ byte 1 85
 byte 1 80
 byte 1 0
 align 1
-LABELV $147
+LABELV $140
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3494,7 +3454,7 @@ byte 1 83
 byte 1 84
 byte 1 0
 align 1
-LABELV $146
+LABELV $139
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3509,199 +3469,96 @@ byte 1 67
 byte 1 75
 byte 1 0
 align 1
-LABELV $145
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 65
-byte 1 76
-byte 1 84
-byte 1 70
-byte 1 73
-byte 1 82
-byte 1 69
-byte 1 95
-byte 1 87
-byte 1 69
-byte 1 65
-byte 1 80
-byte 1 79
-byte 1 78
-byte 1 0
-align 1
-LABELV $144
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 68
-byte 1 69
-byte 1 84
-byte 1 79
-byte 1 78
-byte 1 65
-byte 1 84
-byte 1 69
-byte 1 95
-byte 1 87
-byte 1 69
-byte 1 65
-byte 1 80
-byte 1 79
-byte 1 78
-byte 1 0
-align 1
-LABELV $143
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 70
-byte 1 73
-byte 1 82
-byte 1 69
-byte 1 95
-byte 1 87
-byte 1 69
-byte 1 65
-byte 1 80
-byte 1 79
-byte 1 78
-byte 1 0
-align 1
-LABELV $142
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 67
-byte 1 72
-byte 1 65
-byte 1 78
-byte 1 71
-byte 1 69
-byte 1 95
-byte 1 87
-byte 1 69
-byte 1 65
-byte 1 80
-byte 1 79
-byte 1 78
-byte 1 0
-align 1
-LABELV $141
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 87
-byte 1 65
-byte 1 84
-byte 1 69
-byte 1 82
-byte 1 95
-byte 1 67
-byte 1 76
-byte 1 69
-byte 1 65
-byte 1 82
-byte 1 0
-align 1
-LABELV $140
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 87
-byte 1 65
-byte 1 84
-byte 1 69
-byte 1 82
-byte 1 95
-byte 1 85
-byte 1 78
-byte 1 68
-byte 1 69
-byte 1 82
-byte 1 0
-align 1
-LABELV $139
-byte 1 69
-byte 1 86
-byte 1 95
-byte 1 87
-byte 1 65
-byte 1 84
-byte 1 69
-byte 1 82
-byte 1 95
-byte 1 76
-byte 1 69
-byte 1 65
-byte 1 86
-byte 1 69
-byte 1 0
-align 1
 LABELV $138
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 87
 byte 1 65
+byte 1 76
 byte 1 84
-byte 1 69
+byte 1 70
+byte 1 73
 byte 1 82
+byte 1 69
 byte 1 95
-byte 1 84
+byte 1 87
+byte 1 69
+byte 1 65
+byte 1 80
 byte 1 79
-byte 1 85
-byte 1 67
-byte 1 72
+byte 1 78
 byte 1 0
 align 1
 LABELV $137
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 74
-byte 1 85
-byte 1 77
+byte 1 68
+byte 1 69
+byte 1 84
+byte 1 79
+byte 1 78
+byte 1 65
+byte 1 84
+byte 1 69
+byte 1 95
+byte 1 87
+byte 1 69
+byte 1 65
 byte 1 80
+byte 1 79
+byte 1 78
 byte 1 0
 align 1
 LABELV $136
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 72
+byte 1 70
 byte 1 73
-byte 1 71
-byte 1 72
-byte 1 74
-byte 1 85
-byte 1 77
+byte 1 82
+byte 1 69
+byte 1 95
+byte 1 87
+byte 1 69
+byte 1 65
 byte 1 80
+byte 1 79
+byte 1 78
 byte 1 0
 align 1
 LABELV $135
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 74
-byte 1 85
-byte 1 77
-byte 1 80
-byte 1 95
-byte 1 80
+byte 1 67
+byte 1 72
 byte 1 65
-byte 1 68
+byte 1 78
+byte 1 71
+byte 1 69
+byte 1 95
+byte 1 87
+byte 1 69
+byte 1 65
+byte 1 80
+byte 1 79
+byte 1 78
 byte 1 0
 align 1
 LABELV $134
 byte 1 69
 byte 1 86
 byte 1 95
-byte 1 70
+byte 1 87
 byte 1 65
-byte 1 76
-byte 1 76
+byte 1 84
+byte 1 69
+byte 1 82
 byte 1 95
-byte 1 70
+byte 1 67
+byte 1 76
+byte 1 69
 byte 1 65
 byte 1 82
 byte 1 0
@@ -3710,6 +3567,109 @@ LABELV $133
 byte 1 69
 byte 1 86
 byte 1 95
+byte 1 87
+byte 1 65
+byte 1 84
+byte 1 69
+byte 1 82
+byte 1 95
+byte 1 85
+byte 1 78
+byte 1 68
+byte 1 69
+byte 1 82
+byte 1 0
+align 1
+LABELV $132
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 87
+byte 1 65
+byte 1 84
+byte 1 69
+byte 1 82
+byte 1 95
+byte 1 76
+byte 1 69
+byte 1 65
+byte 1 86
+byte 1 69
+byte 1 0
+align 1
+LABELV $131
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 87
+byte 1 65
+byte 1 84
+byte 1 69
+byte 1 82
+byte 1 95
+byte 1 84
+byte 1 79
+byte 1 85
+byte 1 67
+byte 1 72
+byte 1 0
+align 1
+LABELV $130
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 74
+byte 1 85
+byte 1 77
+byte 1 80
+byte 1 0
+align 1
+LABELV $129
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 72
+byte 1 73
+byte 1 71
+byte 1 72
+byte 1 74
+byte 1 85
+byte 1 77
+byte 1 80
+byte 1 0
+align 1
+LABELV $128
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 74
+byte 1 85
+byte 1 77
+byte 1 80
+byte 1 95
+byte 1 80
+byte 1 65
+byte 1 68
+byte 1 0
+align 1
+LABELV $127
+byte 1 69
+byte 1 86
+byte 1 95
+byte 1 70
+byte 1 65
+byte 1 76
+byte 1 76
+byte 1 95
+byte 1 70
+byte 1 65
+byte 1 82
+byte 1 0
+align 1
+LABELV $126
+byte 1 69
+byte 1 86
+byte 1 95
 byte 1 70
 byte 1 65
 byte 1 76
@@ -3723,7 +3683,7 @@ byte 1 85
 byte 1 77
 byte 1 0
 align 1
-LABELV $132
+LABELV $125
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3739,7 +3699,7 @@ byte 1 82
 byte 1 84
 byte 1 0
 align 1
-LABELV $131
+LABELV $124
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3761,7 +3721,7 @@ byte 1 73
 byte 1 82
 byte 1 0
 align 1
-LABELV $130
+LABELV $123
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3785,7 +3745,7 @@ byte 1 65
 byte 1 76
 byte 1 0
 align 1
-LABELV $129
+LABELV $122
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3803,7 +3763,7 @@ byte 1 83
 byte 1 83
 byte 1 0
 align 1
-LABELV $128
+LABELV $121
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3820,7 +3780,7 @@ byte 1 73
 byte 1 84
 byte 1 0
 align 1
-LABELV $127
+LABELV $120
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3833,7 +3793,7 @@ byte 1 49
 byte 1 54
 byte 1 0
 align 1
-LABELV $126
+LABELV $119
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3846,7 +3806,7 @@ byte 1 49
 byte 1 50
 byte 1 0
 align 1
-LABELV $125
+LABELV $118
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3858,7 +3818,7 @@ byte 1 95
 byte 1 56
 byte 1 0
 align 1
-LABELV $124
+LABELV $117
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3870,7 +3830,7 @@ byte 1 95
 byte 1 52
 byte 1 0
 align 1
-LABELV $123
+LABELV $116
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3880,7 +3840,7 @@ byte 1 73
 byte 1 77
 byte 1 0
 align 1
-LABELV $122
+LABELV $115
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3894,7 +3854,7 @@ byte 1 68
 byte 1 69
 byte 1 0
 align 1
-LABELV $121
+LABELV $114
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3910,7 +3870,7 @@ byte 1 83
 byte 1 72
 byte 1 0
 align 1
-LABELV $120
+LABELV $113
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3930,7 +3890,7 @@ byte 1 65
 byte 1 76
 byte 1 0
 align 1
-LABELV $119
+LABELV $112
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3944,7 +3904,7 @@ byte 1 69
 byte 1 80
 byte 1 0
 align 1
-LABELV $118
+LABELV $111
 byte 1 69
 byte 1 86
 byte 1 95
@@ -3954,7 +3914,7 @@ byte 1 78
 byte 1 69
 byte 1 0
 align 1
-LABELV $116
+LABELV $109
 byte 1 66
 byte 1 71
 byte 1 95
@@ -4003,7 +3963,7 @@ byte 1 37
 byte 1 105
 byte 1 0
 align 1
-LABELV $89
+LABELV $82
 byte 1 66
 byte 1 71
 byte 1 95
@@ -4047,7 +4007,7 @@ byte 1 37
 byte 1 105
 byte 1 0
 align 1
-LABELV $88
+LABELV $81
 byte 1 66
 byte 1 71
 byte 1 95

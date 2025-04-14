@@ -428,9 +428,9 @@ void CG_PredictPlayerState( void ) {
 		}
 
 		// don't do anything if the command was from a previous map_restart
-		if ( cg_pmove.cmd.serverTime > latestCmd.serverTime ) {
-			continue;
-		}
+if (cg_pmove.cmd.serverTime < oldestCmd.serverTime) {
+    continue;
+}
 
 		// check for a prediction error from last frame
 		// on a lan, this will often be the exact value

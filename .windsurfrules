@@ -1,0 +1,5 @@
+The code is c89
+Increasing VM stack size is not the answer 
+Try to keep changes to only the minimum needed nothing overly complicated
+Don't add new declarations and functions that are not used in files being edited
+This code based on the quake3 engine and using VM's so avoid heap allocation and the like as much as possible

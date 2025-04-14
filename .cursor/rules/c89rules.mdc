@@ -1,0 +1,11 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+
+# Your rule content
+all code must be C89
+apply changes automatically
+- You can @ files here
+- You can use markdown but dont have to

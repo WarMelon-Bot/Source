@@ -69,6 +69,13 @@ void BG_EvaluateTrajectory( entityState_t *es, const trajectory_t *tr, int atTim
 	float			v0;
 	vec3_t			dir;
 
+	// Ensure deltaTime is not negative to prevent state corruption
+	if (atTime < tr->trTime) {
+		// If time went backwards, just use the base position
+		VectorCopy( tr->trBase, result );
+		return;
+	}
+
 	switch( tr->trType ) {
 	case TR_STATIONARY:
 	case TR_INTERPOLATE:
@@ -80,20 +87,30 @@ void BG_EvaluateTrajectory( entityState_t *es, const trajectory_t *tr, int atTim
 		deltaTime = ( atTime - tr->trTime ) * 0.001;	// milliseconds to seconds
 		VectorMA( tr->trBase, deltaTime, tr->trDelta, result );
 
-		if ( tr->trType == TR_DRUNKEN ) { // trDuration is how much the missile will wobble
-			vec3_t	axis[3];
-			float	ph1, ph2;
-
-			if ( VectorNormalize2( tr->trDelta, axis[0] ) == 0.0f ) {
-				VectorSet( axis[0], 0, 0, 1 );
-			}
-			MakeNormalVectors( tr->trDelta, axis[1], axis[2] );
-			RotateAroundDirection( axis, deltaTime );
-			ph1 = sin( deltaTime * M_PI * 2 );
-			ph2 = (cos( deltaTime * M_PI * 2 ) - ph1) + cos( deltaTime * M_PI * 4 );
-			VectorMA( result, tr->trDuration * ph1, axis[1], result );
-			VectorMA( result, tr->trDuration * ph2, axis[2], result );
-		}
+		if ( tr->trType == TR_DRUNKEN ) {
+            // Use fixed angles for wobble to ensure deterministic behavior
+            float wobbleX = sin(deltaTime * 2.0f * M_PI) * tr->trDuration;
+            float wobbleY = cos(deltaTime * 4.0f * M_PI) * tr->trDuration;
+            
+            // Get normalized direction vector
+            VectorCopy(tr->trDelta, dir);
+            if (VectorNormalize(dir) != 0.0f) {
+                vec3_t up = {0, 0, 1};
+                vec3_t right;
+                
+                // Get right vector using a fixed up direction
+                CrossProduct(dir, up, right);
+                VectorNormalize(right);
+                
+                // Get actual up vector
+                CrossProduct(right, dir, up);
+                VectorNormalize(up);
+                
+                // Apply wobble using fixed vectors
+                VectorMA(result, wobbleX, right, result);
+                VectorMA(result, wobbleY, up, result);
+            }
+        }
 		break;
 
 	case TR_SINE:
@@ -163,7 +180,7 @@ void BG_EvaluateTrajectory( entityState_t *es, const trajectory_t *tr, int atTim
 		break;
 
 	default:
-		Com_Error( ERR_DROP, "BG_EvaluateTrajectory: unknown trType: %i", tr->trTime );
+		Com_Error( ERR_DROP, "BG_EvaluateTrajectory: unknown trType: %i", tr->trType );
 		break;
 	}
 }

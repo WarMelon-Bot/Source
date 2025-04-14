@@ -357,54 +357,55 @@ static PSys_Constraint_t *PSys_SpawnConstraint( PSys_System_t *system ) {
 
 
 static void PSys_FreeSystem( PSys_System_t *system ) {
-	PSys_Particle_t		*particle,	*next_p;
-	PSys_Emitter_t		*emitter,	*next_e;
-	PSys_Force_t		*force,		*next_f;
-	PSys_Constraint_t	*constraint,*next_c;
+	PSys_Particle_t        *particle,    *next_p;
+	PSys_Emitter_t        *emitter,    *next_e;
+	PSys_Force_t        *force,        *next_f;
+	PSys_Constraint_t    *constraint,*next_c;
+	PSys_System_t* oldNext;
+	PSys_System_t* oldPrev;
 
 	if ( !system->prev ) {
 		CG_Error( "PSys_FreeSystem: not active" );
 	}
 
+	// Save next/prev before clearing
+	oldNext = system->next;
+	oldPrev = system->prev;
+
 	// free the local list of particles
 	particle = system->particles.prev_local;
 	for ( ; particle != &(system->particles) ; particle = next_p ) {
-		// Grab next now, so if the entity is freed we still have the next one.
 		next_p = particle->prev_local;
-
 		PSys_FreeParticle( particle );
 	}
 
 	// free the local list of emitters
 	emitter = system->emitters.prev_local;
 	for ( ; emitter != &(system->emitters) ; emitter = next_e ) {
-		// Grab next now, so if the entity is freed we still have the next one.
 		next_e = emitter->prev_local;
-
 		PSys_FreeEmitter( emitter );
 	}
 
 	// free the local list of forces
 	force = system->forces.prev_local;
 	for ( ; force != &(system->forces) ; force = next_f ) {
-		// Grab next now, so if the entity is freed we still have the next one.
 		next_f = force->prev_local;
-
 		PSys_FreeForce( force );
 	}
 
 	// free the local list of constraints
 	constraint = system->constraints.prev_local;
 	for ( ; constraint != &(system->constraints) ; constraint = next_c ) {
-		// Grab next now, so if the entity is freed we still have the next one.
 		next_c = constraint->prev_local;
-
 		PSys_FreeConstraint( constraint );
 	}
 
 	// remove from the doubly linked active list
-	system->prev->next = system->next;
-	system->next->prev = system->prev;
+	oldPrev->next = oldNext;
+	oldNext->prev = oldPrev;
+
+	// Clear all pointers to avoid dangling references
+	memset(system, 0, sizeof(PSys_System_t));
 
 	// the free list is only singly linked
 	system->next = PSys_Systems_free;
@@ -923,6 +924,7 @@ static qboolean PSys_ApplyDistanceMaxConstraint( PSys_System_t *system, float va
 	retval = qtrue;
 	pt1 = system->particles.prev_local;
 	for ( ; pt1 != &(system->particles) ; pt1 = next1 ) {
+		// Grab next now, so if the entity is freed we still have the next one.
 		next1 = pt1->prev_local;		
 
 		// Determine shortest distance to another particle that has
@@ -932,6 +934,7 @@ static qboolean PSys_ApplyDistanceMaxConstraint( PSys_System_t *system, float va
 		pt2 = next1;
 		dist = -1; // Start with 'infinite' distance
 		for ( ; pt2 != &(system->particles) ; pt2 = next2 ) {
+			// Grab next now, so if the entity is freed we still have the next one.
 			next2 = pt2->prev_local;
 			
 			if ( dist == -1 ) {
@@ -975,6 +978,7 @@ static qboolean PSys_ApplyDistanceMinConstraint( PSys_System_t *system, float va
 	retval = qtrue;
 	pt1 = system->particles.prev_local;
 	for ( ; pt1 != &(system->particles) ; pt1 = next1 ) {
+		// Grab next now, so if the entity is freed we still have the next one.
 		next1 = pt1->prev_local;
 
 		// Determine shortest distance to another particle that has
@@ -984,6 +988,7 @@ static qboolean PSys_ApplyDistanceMinConstraint( PSys_System_t *system, float va
 		pt2 = next1;
 		dist = -1; // Start with 'infinite' distance
 		for ( ; pt2 != &(system->particles) ; pt2 = next2 ) {
+			// Grab next now, so if the entity is freed we still have the next one.
 			next2 = pt2->prev_local;
 			
 			if ( dist == -1 ) {
@@ -1027,10 +1032,12 @@ static qboolean PSys_ApplyDistanceConstraint( PSys_System_t *system, float value
 	retval = qtrue;
 	pt1 = system->particles.prev_local;
 	for ( ; pt1 != &(system->particles) ; pt1 = next1 ) {
+		// Grab next now, so if the entity is freed we still have the next one.
 		next1 = pt1->prev_local;
 		
 		pt2 = next1;
 		for ( ; pt2 != &(system->particles) ; pt2 = next2 ) {
+			// Grab next now, so if the entity is freed we still have the next one.
 			next2 = pt2->prev_local;
 		
 			// Determine distance between particles
@@ -1070,8 +1077,6 @@ static qboolean PSys_ApplyPlaneConstraint( PSys_System_t *system, float value ) 
 		// experienced this frame.
 		CG_Trace( &trace, particle->oldPosition, NULL, NULL, particle->position, -1, CONTENTS_SOLID );
 		if ( trace.startsolid || trace.allsolid ) {
-			// make sure the entityNum is set to the one we're stuck in
-			CG_Trace( &trace, particle->position, NULL, NULL, particle->position, -1, CONTENTS_SOLID );
 			trace.fraction = 0.0f;
 		}
 
@@ -1143,49 +1148,30 @@ static qboolean PSys_ApplyPlaneConstraint( PSys_System_t *system, float value ) 
 */
 
 static void PSys_UpdateSystems( void ) {
-	PSys_System_t	*system, *next;
-	float			timeStep, timeStepSquare, timeStepCorrected;
-	int				iterations;
+    PSys_System_t *system, *next;
+    float timeStep = cg.frametime * 0.01f;
+    float timeStepSquare = timeStep * timeStep;
+    float timeStepCorrected;
+    int iterations;
 
-	// Set the current timesteps
-	timeStep = cg.frametime * 0.01f;
-	timeStepSquare = timeStep * timeStep;
-	if ( PSys_LastTimeStep == 0 ) {
-		PSys_LastTimeStep = 0.01f; // A minimal is needed to avoid division by zero!
-	}
-	timeStepCorrected = timeStep / PSys_LastTimeStep;
-	PSys_LastTimeStep = timeStep;
+    if ( PSys_LastTimeStep == 0 ) PSys_LastTimeStep = 0.01f;
+    timeStepCorrected = timeStep / PSys_LastTimeStep;
+    PSys_LastTimeStep = timeStep;
 
-	system = PSys_Systems_inuse.prev;
-	for ( ; system != &(PSys_Systems_inuse) ; system = next ) {
-		// Grab next now, so if the entity is freed we still have the next one.
-		next = system->prev;
-
-		// Update orientation of emitters and forces
-		PSys_UpdateEmitters( system );
-		PSys_UpdateForces( system );
-
-		// Check if the system has any emitters or particles left.
-		// If it doesn't, it can be destroyed.
-		if ( (system->particles.prev_local == &(system->particles)) &&
-			 (system->emitters.prev_local  == &(system->emitters)) ) {
-			PSys_FreeSystem( system );
-			continue;
-		}
-		
-		// Accumulate forces and integrate new position
-		PSys_AccumulateSystem( system );
-		PSys_IntegrateSystem( system, timeStepSquare, timeStepCorrected );
-		
-		// Apply constraints
-		iterations = 0;
-		do {
-			iterations++;
-		} while (!PSys_ConstrainSystem( system ) && (iterations < MAX_ITERATIONS) );
-		
-	}
+    for ( system = PSys_Systems_inuse.next; system != &PSys_Systems_inuse; system = next ) {
+        next = system->next;
+        PSys_UpdateEmitters( system );
+        PSys_UpdateForces( system );
+        if ( system->particles.prev_local == &system->particles && 
+             system->emitters.prev_local == &system->emitters ) {
+            PSys_FreeSystem( system );
+            continue;
+        }
+        PSys_AccumulateSystem( system );
+        PSys_IntegrateSystem( system, timeStepSquare, timeStepCorrected );
+        for ( iterations = 0; iterations < MAX_ITERATIONS && !PSys_ConstrainSystem(system); iterations++ );
+    }
 }
-
 
 static void PSys_RenderSystems( void ) {
 	PSys_System_t	*system, *next_s;
@@ -1401,6 +1387,11 @@ void PSys_SpawnCachedSystem( char* systemName, vec3_t origin, vec3_t *axis,
 	PSys_Constraint_t		*constraint;
 	PSys_Emitter_t			*emitter;
 	int						i;
+	int						maxTime;
+
+	if(!systemName || !systemName[0]) {
+		return;
+	}
 
 	// Load from cache. Abort system's spawn if element not in cache
 	cache = PSys_LoadSystemFromCache( systemName );
@@ -1411,13 +1402,18 @@ void PSys_SpawnCachedSystem( char* systemName, vec3_t origin, vec3_t *axis,
 
 	// Spawn the system and set its parameters
 	system = PSys_SpawnSystem();
-		VectorCopy( origin, system->rootPos );
-		if ( axis ) {
-			AxisCopy( axis, system->rootAxis );
-		} else {
-			AxisClear( system->rootAxis );
-		}
-		VectorSet( system->gravity, 0, 0, -1 * cache->gravity );
+	if(!system) {
+		CG_Printf( S_COLOR_YELLOW "WARNING: Failed to spawn particle system\n");
+		return;
+	}
+
+	VectorCopy( origin, system->rootPos );
+	if ( axis ) {
+		AxisCopy( axis, system->rootAxis );
+	} else {
+		AxisClear( system->rootAxis );
+	}
+	VectorSet( system->gravity, 0, 0, -1 * cache->gravity );
 
 	// Start copying in the members
 	for ( i = 0; i < MAX_PARTICLESYSTEM_MEMBERS; i++ ) {
@@ -1429,19 +1425,27 @@ void PSys_SpawnCachedSystem( char* systemName, vec3_t origin, vec3_t *axis,
 		switch ( cache->members[i].type ) {
 		case MEM_EMITTER:
 			emitter = PSys_SpawnEmitter( system );
+			if(!emitter) continue;
 
-			// IMPORTANT: This will copy all data on the emitter from the cache memory,
-			//            excluding the linked list connections. Those must NEVER be included!!
-			//
-			//            This is provided the rules in cg_particlesystem.h regarding the
-			//            PSys_Emitter_t structure have not been broken!
-			memcpy( &(emitter->type), &(cache->members[i].data.emitter.type), sizeof(PSys_Emitter_t) - 4 * sizeof(PSys_Emitter_t*) - sizeof(PSys_System_t*));
-			
-			// Set spawn-time properties
+			// Validate time values to prevent overflow
+			maxTime = 0x7FFFFFFF - cg.time; // Max positive 32-bit int minus current time
+			if (cache->members[i].data.emitter.initTime > maxTime) {
+				cache->members[i].data.emitter.initTime = maxTime;
+			}
+			if (cache->members[i].data.emitter.waitTime > maxTime) {
+				cache->members[i].data.emitter.waitTime = maxTime;
+			}
+
+			// Copy fields individually instead of using memcpy
+			emitter->type = cache->members[i].data.emitter.type;
 			emitter->startTime = cg.time;
-			emitter->initTime = cg.time + emitter->initTime;
-			emitter->lastTime  = cg.time - emitter->waitTime;
-
+			emitter->initTime = cg.time + cache->members[i].data.emitter.initTime;
+			emitter->lastTime = cg.time - cache->members[i].data.emitter.waitTime;
+			emitter->waitTime = cache->members[i].data.emitter.waitTime;
+			
+			// Copy orientation settings
+			emitter->orientation = cache->members[i].data.emitter.orientation;
+			
 			// Handle the various link states accordingly
 			if ( emitter->orientation.autoLink ) {
 				if ( cent ) {
@@ -1455,7 +1459,7 @@ void PSys_SpawnCachedSystem( char* systemName, vec3_t origin, vec3_t *axis,
 			}
 
 			if ( emitter->orientation.entity && auraLink ) {
-					emitter->orientation.linkAuraState = qtrue;
+				emitter->orientation.linkAuraState = qtrue;
 			}
 
 			if ( emitter->orientation.entity && weaponLink ) {
@@ -1463,18 +1467,15 @@ void PSys_SpawnCachedSystem( char* systemName, vec3_t origin, vec3_t *axis,
 				emitter->orientation.weaponNr = cent->currentState.weapon;
 				emitter->orientation.weaponState = cent->currentState.weaponstate;
 			}
-
 			break;
 
 		case MEM_FORCE:
 			force = PSys_SpawnForce( system );
+			if(!force) continue;
 
-			// IMPORTANT: This will copy all data on the force from the cache memory,
-			//            excluding the linked list connections. Those must NEVER be included!!
-			//
-			//            This is provided the rules in cg_particlesystem.h regarding the
-			//            PSys_Force_t structure have not been broken!
-			memcpy( &(force->type), &(cache->members[i].data.force.type), sizeof(PSys_Force_t) - 4 * sizeof(PSys_Force_t*));
+			// Copy fields individually
+			force->type = cache->members[i].data.force.type;
+			force->orientation = cache->members[i].data.force.orientation;
 			
 			// Handle the various link states accordingly
 			if ( force->orientation.autoLink ) {
@@ -1489,23 +1490,20 @@ void PSys_SpawnCachedSystem( char* systemName, vec3_t origin, vec3_t *axis,
 			}
 
 			if ( force->orientation.entity && auraLink ) {
-					force->orientation.linkAuraState = qtrue;
+				force->orientation.linkAuraState = qtrue;
 			}
 			break;
 		
 		case MEM_CONSTRAINT:
-
-			// IMPORTANT: This will copy all data on the constraint from the cache memory,
-			//            excluding the linked list connections. Those must NEVER be included!!
-			//
-			//            This is provided the rules in cg_particlesystem.h regarding the
-			//            PSys_Constraint_t structure have not been broken!
 			constraint = PSys_SpawnConstraint( system );
-			memcpy( &(constraint->type), &(cache->members[i].data.constraint.type), sizeof(PSys_Constraint_t) - 4 * sizeof(PSys_Constraint_t*));
+			if(!constraint) continue;
+
+			// Copy fields individually
+			constraint->type = cache->members[i].data.constraint.type;
+			constraint->value = cache->members[i].data.constraint.value;
 			break;
 		
 		default:
-			// should never happen
 			break;
 		}
 	}

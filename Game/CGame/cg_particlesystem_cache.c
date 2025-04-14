@@ -11,6 +11,15 @@
 static PSys_SystemTemplate_t	PSys_Cache[MAX_CACHED_SYSTEMS];
 static int						PSys_CurCacheSize;
 
+static void PSys_CleanupCache(void) {
+    int i;
+    for(i = 0; i < PSys_CurCacheSize; i++) {
+        PSys_SystemTemplate_t *sys = &PSys_Cache[i];
+        // Clean up any resources
+        memset(sys, 0, sizeof(PSys_SystemTemplate_t));
+    }
+    PSys_CurCacheSize = 0;
+}
 
 static qboolean PSys_ParseVector( char **text_pp, int x, float *m, qboolean normalized ) {
 	char	*token;
@@ -320,7 +329,7 @@ static qboolean PSys_ParseParticleTemplate( char **text_pp, PSys_ParticleTemplat
 }
 
 static qboolean PSys_ParseEmitter( char **text_pp, PSys_Emitter_t *cacheEmit ) {
-	char		*token;
+	char	*token;
 	qboolean	ptclKey;
 
 	// parse the text
@@ -448,6 +457,9 @@ static qboolean PSys_ParseEmitter( char **text_pp, PSys_Emitter_t *cacheEmit ) {
 			if ( (cacheEmit->waitTime = atoi(token)) < 0 ) {
 				CG_Printf( S_COLOR_YELLOW "WARNING: negative int not allowed, clamped to 0\n" );
 				cacheEmit->waitTime = 0;
+			} else if (cacheEmit->waitTime > 0x7FFFFFFF/2) { // Use half of max int to leave room for cg.time
+				CG_Printf( S_COLOR_YELLOW "WARNING: waitTime too large, clamped to %d\n", 0x7FFFFFFF/2 );
+				cacheEmit->waitTime = 0x7FFFFFFF/2;
 			}
 
 		} else if ( !Q_stricmp( token, "delay" )) {
@@ -466,6 +478,9 @@ static qboolean PSys_ParseEmitter( char **text_pp, PSys_Emitter_t *cacheEmit ) {
 			if ( (cacheEmit->initTime = atoi(token)) < 0 ) {
 				CG_Printf( S_COLOR_YELLOW "WARNING: negative int not allowed, clamped to 0\n" );
 				cacheEmit->initTime = 0;
+			} else if (cacheEmit->initTime > 0x7FFFFFFF/2) { // Use half of max int to leave room for cg.time
+				CG_Printf( S_COLOR_YELLOW "WARNING: initTime too large, clamped to %d\n", 0x7FFFFFFF/2 );
+				cacheEmit->initTime = 0x7FFFFFFF/2;
 			}
 
 		} else if ( !Q_stricmp( token, "radius" )) {
@@ -609,7 +624,6 @@ static qboolean PSys_ParseEmitter( char **text_pp, PSys_Emitter_t *cacheEmit ) {
 			CG_Printf( S_COLOR_RED "ERROR: '%s': not a valid keyword\n", token );
 			return qfalse;
 		}
-
 	}
 
 	return qfalse;
@@ -1090,101 +1104,160 @@ static void PSys_ParseFile( char *filename, int *num ) {
 	return;
 }
 
-
 PSys_SystemTemplate_t* PSys_LoadSystemFromCache( char *systemName ) {
-	int low, high, mid;
+    int low, high, mid;
+    int result;
 
-	// No string
-	if ( !systemName ) return NULL;
+    // No string
+    if ( !systemName ) return NULL;
 
-	// Empty string
-	if ( !*systemName ) return NULL;
+    // Empty string
+    if ( !*systemName ) return NULL;
 
-	// Zero systems cached
-	if ( !PSys_CurCacheSize ) {
-		return NULL;
-	}
+    // Zero systems cached
+    if ( !PSys_CurCacheSize ) {
+        return NULL;
+    }
 
-	// Binary search the cache
-	low = 0;
-	high = PSys_CurCacheSize;
-	while ( low + 1 != high ) {
-		mid = ( low + high ) / 2;
-		if ( Q_stricmp( PSys_Cache[mid].name, systemName ) < 1  ) low  = mid;
-		if ( Q_stricmp( PSys_Cache[mid].name, systemName ) == 1 ) high = mid;
-		// if ( PSys_Cache[mid].name <= systemName ) low  = mid;
-		// if ( PSys_Cache[mid].name >  systemName ) high = mid;
-	}
-	if ( Q_stricmp( PSys_Cache[low].name, systemName )) return NULL;
-	// if ( PSys_Cache[low].name != systemName ) return NULL;
+    // Binary search the cache
+    low = 0;
+    high = PSys_CurCacheSize - 1; // Fix: high should be last valid index
 
-	// Found the system we were looking for
-	return &PSys_Cache[low];
+    while ( low <= high ) {
+        mid = low + (high - low) / 2; // Fix: prevent integer overflow
+        
+        result = Q_stricmp(PSys_Cache[mid].name, systemName);
+        
+        if(result == 0) {
+            return &PSys_Cache[mid];
+        }
+        
+        if(result < 0) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    
+    return NULL;
 }
-
 
 void PSys_QSortCache( int lowbound, int highbound ) {
-	int						low, high;
-	PSys_SystemTemplate_t	mid, tempElem;
+    int low, high;
+    int mid_index;
+    PSys_SystemTemplate_t tempElem;
 
-	low = lowbound;
-	high = highbound;
-	mid = PSys_Cache[(low + high) / 2];
+    // Validate bounds
+    if(lowbound < 0 || highbound >= MAX_CACHED_SYSTEMS || lowbound >= highbound) {
+        return;
+    }
 
-	do {
-		while ( Q_stricmp( PSys_Cache[low].name, mid.name ) == -1 ) low++;
-		while ( Q_stricmp( PSys_Cache[high].name, mid.name ) == 1 ) high--;
-		//while ( PSys_Cache[low].name  < mid.name ) low++;
-		//while ( PSys_Cache[high].name > mid.name ) high--;
+    // Fix: Use median-of-three for better pivot selection
+    mid_index = lowbound + (highbound - lowbound) / 2;
+    
+    // Sort lowbound, mid_index, and highbound
+    if(Q_stricmp(PSys_Cache[lowbound].name, PSys_Cache[mid_index].name) > 0) {
+        tempElem = PSys_Cache[lowbound];
+        PSys_Cache[lowbound] = PSys_Cache[mid_index];
+        PSys_Cache[mid_index] = tempElem;
+    }
+    if(Q_stricmp(PSys_Cache[lowbound].name, PSys_Cache[highbound].name) > 0) {
+        tempElem = PSys_Cache[lowbound];
+        PSys_Cache[lowbound] = PSys_Cache[highbound];
+        PSys_Cache[highbound] = tempElem;
+    }
+    if(Q_stricmp(PSys_Cache[mid_index].name, PSys_Cache[highbound].name) > 0) {
+        tempElem = PSys_Cache[mid_index];
+        PSys_Cache[mid_index] = PSys_Cache[highbound];
+        PSys_Cache[highbound] = tempElem;
+    }
+    
+    // Move pivot to end
+    tempElem = PSys_Cache[mid_index];
+    PSys_Cache[mid_index] = PSys_Cache[highbound-1];
+    PSys_Cache[highbound-1] = tempElem;
+    
+    // Get pivot value
+    mid_index = highbound-1;
+    
+    low = lowbound;
+    high = highbound-1;
+    
+    do {
+        while(low < highbound && Q_stricmp(PSys_Cache[low].name, PSys_Cache[mid_index].name) < 0) low++;
+        while(high > lowbound && Q_stricmp(PSys_Cache[high].name, PSys_Cache[mid_index].name) > 0) high--;
 
-		if ( low <= high ) {
-			// swap elements
-			tempElem = PSys_Cache[low];
-			PSys_Cache[low] = PSys_Cache[high];
-			PSys_Cache[high] = tempElem;
+        if(low <= high) {
+            if(low != high) {
+                tempElem = PSys_Cache[low];
+                PSys_Cache[low] = PSys_Cache[high];
+                PSys_Cache[high] = tempElem;
+            }
+            low++;
+            high--;
+        }
+    } while(low <= high);
 
-			low++;
-			high--;
-		}
-
-	} while ( !(low > high));
-
-	if ( high > lowbound ) PSys_QSortCache( lowbound, high );
-	if ( low < highbound ) PSys_QSortCache( low, highbound );	
+    // Reduce recursion depth by handling smaller partition first
+    if(high - lowbound < highbound - low) {
+        if(lowbound < high) PSys_QSortCache(lowbound, high);
+        if(low < highbound) PSys_QSortCache(low, highbound);
+    } else {
+        if(low < highbound) PSys_QSortCache(low, highbound);
+        if(lowbound < high) PSys_QSortCache(lowbound, high);
+    }
 }
 
-
 void PSys_InitCache( void ) {
-	int			numdirs;
-	char		filename[128];
-	char		dirlist[1024];
-	char*		dirptr;
-	int			i;
-	int			dirlen;
+    int         numdirs;
+    char        filename[128];
+    char        dirlist[1024];
+    char*       dirptr;
+    int         i;
+    int         dirlen;
 
-	// Feedback start of loading particle systems
-	CG_Printf( "\nInitializing Particle Systems\n" );
+    // Feedback start of loading particle systems
+    CG_Printf( "\nInitializing Particle Systems\n" );
 
-	// Clear the cache
-	memset(PSys_Cache, 0, sizeof(PSys_Cache));
-	PSys_CurCacheSize = 0;
-	
-	// Parse all files fitting the /effects/*.psys pattern
-	numdirs = trap_FS_GetFileList("effects", ".psys", dirlist, 1024 );
-	dirptr  = dirlist;
-	for ( i = 0; i < numdirs; i++, dirptr += dirlen+1 ) {
-		dirlen = strlen(dirptr);
-		strcpy(filename, "effects/");
-		strcat(filename, dirptr);
+    // Clean up existing cache first
+    PSys_CleanupCache();
+    
+    // Parse all files fitting the /effects/*.psys pattern
+    numdirs = trap_FS_GetFileList("effects", ".psys", dirlist, 1024 );
+    if(numdirs <= 0) {
+        CG_Printf( "No particle system files found\n" );
+        return;
+    }
+    
+    dirptr = dirlist;
+    for ( i = 0; i < numdirs && PSys_CurCacheSize < MAX_CACHED_SYSTEMS; i++, dirptr += dirlen+1 ) {
+        dirlen = strlen(dirptr);
+        if(dirlen >= sizeof(filename) - 8) { // 8 for "effects/" and null terminator
+            CG_Printf( S_COLOR_YELLOW "WARNING: Filename too long, skipping: %s\n", dirptr );
+            continue;
+        }
+        
+        strcpy(filename, "effects/");
+        strcat(filename, dirptr);
 
-		PSys_ParseFile(filename, &PSys_CurCacheSize );
-	}
+        PSys_ParseFile(filename, &PSys_CurCacheSize );
+    }
 
-	// Quicksort loaded systems to retrieve them more efficiently with a binary search
-	// NOTE: Must not give a negative 2nd parameter, or will read out of bounds!
-	if ( PSys_CurCacheSize > 1 ) {
-		PSys_QSortCache( 0, PSys_CurCacheSize - 1 );
-	}
+    // Quicksort loaded systems
+    if ( PSys_CurCacheSize > 1 ) {
+        PSys_QSortCache( 0, PSys_CurCacheSize - 1 );
+        
+        // Verify sort and remove duplicates
+        for(i = 1; i < PSys_CurCacheSize; i++) {
+            if(Q_stricmp(PSys_Cache[i-1].name, PSys_Cache[i].name) == 0) {
+                // Found duplicate, remove it by shifting everything down
+                memmove(&PSys_Cache[i], &PSys_Cache[i+1], 
+                        (PSys_CurCacheSize - i - 1) * sizeof(PSys_SystemTemplate_t));
+                PSys_CurCacheSize--;
+                i--; // Check this position again
+            }
+        }
+    }
 
-	CG_Printf( "%i Particle Systems Initialized\n\n", PSys_CurCacheSize );
+    CG_Printf( "%i Particle Systems Initialized\n\n", PSys_CurCacheSize );
 }

@@ -454,46 +454,55 @@ static qboolean CG_weapGfx_ParseLinks(cg_weapGfxParser_t* parser){
 	return qtrue;
 }
 static qboolean CG_weapGfx_IncreaseRecursionDepth(void){
-	if(cg_weapGfxRecursionDepth == MAX_RECURSION_DEPTH){
-		return qfalse;
-	}
-	cg_weapGfxRecursionDepth += 1;
+	if(cg_weapGfxRecursionDepth >= MAX_RECURSION_DEPTH){return qfalse;}
+	cg_weapGfxRecursionDepth++;
 	return qtrue;
 }
-static void CG_weapGfx_DecreaseRecursionDepth(void){cg_weapGfxRecursionDepth--;}
+static void CG_weapGfx_DecreaseRecursionDepth(void){
+	if(cg_weapGfxRecursionDepth > 0){
+		cg_weapGfxRecursionDepth--;
+	}
+}
 qboolean CG_weapGfx_ParseDefinition(cg_weapGfxParser_t* parser,char* refname,cg_weapGfxAccessLvls_t* accessLvl);
 // Instantiates a new parser and scanner to parse a remote definition.
 qboolean CG_weapGfx_ParseRemoteDefinition(char* filename,char* refname){
 	cg_weapGfxParser_t parser;
 	cg_weapGfxScanner_t* scanner;
 	cg_weapGfxToken_t* token;
+	static char processedFiles[MAX_RECURSION_DEPTH][MAX_QPATH];
+	static int processedCount = 0;
 	int i;
+	
 	memset(&parser,0,sizeof(parser));
 	scanner = &parser.scanner;
-	token = &parser.token;	
+	token = &parser.token;
+	scanner->category = -1;
 	CG_weapGfx_LoadFile(scanner,filename);
+	
+	// Check for circular dependencies
+	for(i = 0; i < processedCount; i++) {
+		if(Q_stricmp(processedFiles[i], filename) == 0) {
+			return CG_weapGfx_Error(ERROR_MAX_RECURSION, scanner, filename, NULL);
+		}
+	}
+	
+	if(processedCount >= MAX_RECURSION_DEPTH) {
+		return CG_weapGfx_Error(ERROR_MAX_RECURSION, scanner, filename, NULL);
+	}
+	
+	// Add current file to processed list
+	Q_strncpyz(processedFiles[processedCount], filename, MAX_QPATH);
+	processedCount++;
+	
 	// Get the very first token initialized. If
 	// it is an end of file token, we will not parse
 	// the empty file but will instead exit with true.
 	if(!CG_weapGfx_NextSym(scanner,token)){return token->tokenSym == TOKEN_EOF;}
 	if(!CG_weapGfx_ParseImports(&parser)){return qfalse;}
 	if(!CG_weapGfx_PreParseDefinitions(&parser)){return qfalse;}
-	// NOTE: We don't really need to do this, but it does
-	//       ensure file structure.
-	if(!CG_weapGfx_ParseLinks(&parser)){return qfalse;}
-	// Respond with an error if something is trailing the
-	// link definitions.
-	// NOTE: We don't really need to do this, but it does
-	//       ensure file structure.
-	if(token->tokenSym != TOKEN_EOF){return CG_weapGfx_Error(ERROR_UNEXPECTED_SYMBOL,scanner,token->stringval,NULL);}
-	// If we're dealing with a local definition in this file, then that definition
-	// MUST be public, since we're importing it to another file.
-	i = CG_weapGfx_FindDefinitionRef(&parser,refname) - 1;
-	if(i < MAX_DEFINES && parser.definitionRef[i].accessLvl != LVL_PUBLIC){
-		scanner->line = parser.definitionRef[i].scannerLine;
-		return CG_weapGfx_Error(ERROR_IMPORTING_NON_PUBLIC,scanner,parser.definitionRef[i].refname,NULL);
-	}
-	return CG_weapGfx_ParseDefinition(&parser,refname,NULL);
+	if(!CG_weapGfx_ParseDefinition(&parser,refname,NULL)){return qfalse;}
+	processedCount--;
+	return qtrue;
 }
 // Takes inheritance into account.
 qboolean CG_weapGfx_ParseDefinition(cg_weapGfxParser_t* parser,char* refname,cg_weapGfxAccessLvls_t* accessLvl){
@@ -502,6 +511,12 @@ qboolean CG_weapGfx_ParseDefinition(cg_weapGfxParser_t* parser,char* refname,cg_
 	cg_weapGfxToken_t* token = &parser->token;
 	// <-- Incase there IS no last access level from a super class
 	cg_weapGfxAccessLvls_t lastAccessLvl = LVL_PUBLIC;
+	
+	// Validate reference index
+	if(i < -1 || (i >= MAX_DEFINES && i < MAX_DEFINES + MAX_IMPORTS)) {
+		return CG_weapGfx_Error(ERROR_DEFINITION_UNDEFINED, scanner, refname, NULL);
+	}
+	
 	if(i < MAX_DEFINES){
 		// local declaration
 		if(parser->definitionRef[i].hasSuper){
@@ -512,6 +527,7 @@ qboolean CG_weapGfx_ParseDefinition(cg_weapGfxParser_t* parser,char* refname,cg_
 				CG_Printf("Inheriting superclass '%s'\n",parser->definitionRef[i].supername);
 			}
 			if(!CG_weapGfx_ParseDefinition(parser,parser->definitionRef[i].supername,&lastAccessLvl)){
+				CG_weapGfx_DecreaseRecursionDepth();
 				return qfalse;
 			}
 			CG_weapGfx_DecreaseRecursionDepth();

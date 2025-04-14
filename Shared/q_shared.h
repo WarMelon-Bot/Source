@@ -869,19 +869,7 @@ typedef struct
 	byte	b7;
 } qint64;
 
-//=============================================
-/*
-short	BigShort(short l);
-short	LittleShort(short l);
-int		BigLong (int l);
-int		LittleLong (int l);
-qint64  BigLong64 (qint64 l);
-qint64  LittleLong64 (qint64 l);
-float	BigFloat (const float *l);
-float	LittleFloat (const float *l);
 
-void	Swap_Init (void);
-*/
 char	* QDECL va(char *format, ...) __attribute__ ((format (printf, 1, 2)));
 
 #define TRUNCATE_LENGTH	64
@@ -1288,64 +1276,55 @@ typedef enum {
 } trType_t;
 typedef struct {
 	trType_t	trType;
-	int		trTime;
-	int		trDuration;			// if non 0, trTime + trDuration = stop time
-	vec3_t	trBase;
-	vec3_t	trDelta;			// velocity, etc
+	int			trTime;
+	int			trDuration;			// if non 0, trTime + trDuration = stop time
+	vec3_t		trBase;
+	vec3_t		trDelta;			// velocity, etc
 } trajectory_t;
 
 typedef struct {
-	int	chTime;		// start time of charge
-	int	chBase;		// base amount
-	int	chDelta;	// amount charged each second. 16bits!
+	int     chTime;     // start time of charge
+	int     chBase;     // base amount
+	int     chDelta;    // amount charged each second. 16bits!
 } charge_t;
 
 typedef struct entityState_s {
-	int		number;			// entity index
-	int		eType;			// entityType_t
-	int		eFlags;
-	trajectory_t	pos;	// for calculating position
-	trajectory_t	apos;	// for calculating angles
-	int		time;
-	int		time2;
-	vec3_t	origin;
-	vec3_t	origin2;
-	vec3_t	angles;
-	vec3_t	angles2;
-
-	charge_t	charge1;
-	charge_t	charge2;
-
-	vec3_t	dashDir;
-	int		otherEntityNum;	// shotgun sources, etc
-	int		otherEntityNum2;
-	int		groundEntityNum;	// -1 = in air
-	int		constantLight;	// r + (g<<8) + (b<<16) + (intensity<<24)
-	int		loopSound;		// constantly loop this sound
-	int		modelindex;
-	int		modelindex2;
-	int		clientNum;		// 0 to (MAX_CLIENTS - 1), for players and corpses
-	int		frame;
-
-	int		solid;			// for client side prediction, trap_linkentity sets this properly
-
-	int		event;			// impulse events -- muzzle flashes, footsteps, etc
-	int		eventParm;
-
-	// for players
-	int		powerups;		// bit flags
-	int		playerBitFlags;
-	int		weapon;			// determines weapon and flash model, etc
-	int		weaponstate;
-	int		tier;
-	int		attackPowerTotal;
-	int		attackPowerCurrent;
-	// -->
-
-	int		legsAnim;		// mask off ANIM_TOGGLEBIT
-	int		torsoAnim;		// mask off ANIM_TOGGLEBIT
-
-	int		generic1;
+    int         number;         // entity index
+    int         eType;         // entityType_t
+    int         eFlags;
+    trajectory_t pos;          // for calculating position
+    trajectory_t apos;         // for calculating angles
+    int         time;
+    int         time2;
+    vec3_t      origin;
+    vec3_t      origin2;
+    vec3_t      angles;
+    vec3_t      angles2;
+    charge_t    charge1;
+    charge_t    charge2;
+    vec3_t      dashDir;
+    int         otherEntityNum;    // shotgun sources, etc
+    int         otherEntityNum2;
+    int         groundEntityNum;    // -1 = in air
+    int         constantLight;      // r + (g<<8) + (b<<16) + (intensity<<24)
+    int         loopSound;         // constantly loop this sound
+    int         modelindex;
+    int         modelindex2;
+    int         clientNum;         // 0 to (MAX_CLIENTS - 1), for players and corpses
+    int         frame;
+    int         solid;             // for client side prediction, trap_linkentity sets this properly
+    int         event;             // impulse events -- muzzle flashes, footsteps, etc
+    int         eventParm;
+    int         powerups;          // bit flags
+    int         playerBitFlags;
+    int         weapon;            // determines weapon and flash model, etc
+    int         weaponstate;
+    int         tier;
+    int         attackPowerTotal;
+    int         attackPowerCurrent;
+    int         legsAnim;          // mask off ANIM_TOGGLEBIT
+    int         torsoAnim;         // mask off ANIM_TOGGLEBIT
+    int         generic1;
 } entityState_t;
 
 typedef enum {
