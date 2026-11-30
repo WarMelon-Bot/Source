@@ -1,0 +1,14 @@
+// Top-level build file for the native Zeq2-Lite Android port.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.3'
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
+}

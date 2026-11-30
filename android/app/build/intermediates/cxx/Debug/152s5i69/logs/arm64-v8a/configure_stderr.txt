@@ -1,0 +1,26 @@
+sh: 0: cannot open /home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/build-scripts/updaterev.sh: No such file
+CMake Error: File /home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/sdl2.pc.in does not exist.
+CMake Error at third_party/SDL2/CMakeLists.txt:2399 (configure_file):
+  configure_file Problem configuring file
+
+
+CMake Error: File /home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/sdl2-config.in does not exist.
+CMake Error at third_party/SDL2/CMakeLists.txt:2401 (configure_file):
+  configure_file Problem configuring file
+
+
+CMake Error: File /home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/sdl2-config.in does not exist.
+CMake Error at third_party/SDL2/CMakeLists.txt:2403 (configure_file):
+  configure_file Problem configuring file
+
+
+CMake Error: File /home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/SDL2.spec.in does not exist.
+CMake Error at third_party/SDL2/CMakeLists.txt:2405 (configure_file):
+  configure_file Problem configuring file
+
+
+CMake Error: File /home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/cmake_uninstall.cmake.in does not exist.
+CMake Error at third_party/SDL2/CMakeLists.txt:2738 (configure_file):
+  configure_file Problem configuring file
+
+

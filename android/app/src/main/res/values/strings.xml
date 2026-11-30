@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zeq2-Lite</string>
+    <string name="storage_permission_title">Storage access required</string>
+    <string name="storage_permission_message">Zeq2-Lite loads loose game data from /storage/emulated/0/Download/Zeq2. Allow \"All files access\" for this app, then return here to start the engine.</string>
+</resources>
