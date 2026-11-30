@@ -1,34 +1,55 @@
-name: OpenCode Agent
+name: Autonomous Build & Fix Agent (OpenCode)
 
 on:
-  issue_comment:
-    types: [created]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Task for the agent'
+        required: true
+        default: 'Port Zeq2-Lite to a 1:1 native Android APK reading loose files from /storage/emulated/0/Download/Zeq2.'
+      model:
+        description: 'Preferred first model'
+        required: false
+        default: 'opencode/big-pickle'
   issues:
     types: [opened, edited]
+  issue_comment:
+    types: [created]
 
 permissions:
   id-token: write
   contents: write
-  pull-requests: write
   issues: write
+  pull-requests: write
+
+concurrency:
+  group: agent-${{ github.event.issue.number || 'manual' }}
+  cancel-in-progress: true
+
+env:
+  GITHUB_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
+  GH_TOKEN: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
 
 jobs:
-  opencode:
-    if: >
-      contains(github.event.issue.body, '/opencode') ||
-      contains(github.event.issue.body, '@agent') ||
-      contains(github.event.comment.body, '/opencode') ||
-      contains(github.event.comment.body, '@agent')
+  run-agent:
+    if: |
+      github.actor != 'github-actions[bot]' && (
+        github.event_name == 'workflow_dispatch' ||
+        (github.event.sender.login == github.repository_owner &&
+        (contains(format('{0} {1}', github.event.issue.body, github.event.comment.body), '@agent') ||
+         contains(format('{0} {1}', github.event.issue.body, github.event.comment.body), '/opencode')))
+      )
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v5
         with:
+          token: ${{ secrets.AGENT_PAT || secrets.GITHUB_TOKEN }}
           submodules: recursive
           fetch-depth: 0
 
-      - name: Sign in to OpenCode
+      - name: Sign in to OpenCode Console (OIDC)
         env:
           AUDIENCE: https://opencode.ai
         run: |
@@ -42,32 +63,34 @@ jobs:
           echo "::add-mask::$token"
           echo "OPENCODE_API_KEY=$token" >> "$GITHUB_ENV"
 
-      - name: Install OpenCode CLI
-        run: |
-          curl -fsSL https://opencode.ai | bash || npm install -g @opencode/cli
-          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+      - name: Setup Node.js & Install OpenCode
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
 
-      - name: Run OpenCode with Automatic Free-Model Fallback
+      - name: Install OpenCode
+        run: npm install -g @opencode/cli --no-audit --no-fund --loglevel=error
+
+      - name: Configure Git Identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global push.autoSetupRemote true
+
+      - name: Run OpenCode Agent with Automatic Free-Model Fallback
+        timeout-minutes: 60
         env:
           OPENCODE_API_KEY: ${{ env.OPENCODE_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENCODE_PERMISSION: '{"*": "allow", "websearch": "deny", "question": "deny"}'
+          OPENCODE_DISABLE_AUTOUPDATE: '1'
+          PREFERRED_MODEL: ${{ github.event.inputs.model || 'opencode/big-pickle' }}
+          INPUT_TASK: ${{ github.event.inputs.task }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
         run: |
-          MODELS=(
-            "opencode/big-pickle"
-            "opencode/deepseek-v4.1-flash-free"
-            "opencode/mimo-v2.6-flash-free"
-            "opencode/nemotron-3.5-lightning-free"
-            "opencode/beam-free"
-            "opencode/flint-40b-free"
-            "opencode/hy4-flash-free"
-            "opencode/tidepool-alpha-free"
-            "opencode/seaglass-alpha-free"
-            "opencode/iceman-free"
-          )
+          set -u
 
-          git config user.name "opencode-bot"
-          git config user.email "opencode-bot@://github.com"
-
+          # Switch to persistent working branch so partial progress survives across fallbacks
           BRANCH="opencode/android-port"
           git fetch origin || true
           if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
@@ -76,68 +99,66 @@ jobs:
             git checkout -B "$BRANCH"
           fi
 
-          SUCCESS=0
+          ALL_MODELS=(
+            "$PREFERRED_MODEL"
+            opencode/big-pickle
+            opencode/deepseek-v4.1-flash-free
+            opencode/mimo-v2.6-flash-free
+            opencode/nemotron-3.5-lightning-free
+            opencode/beam-free
+            opencode/flint-40b-free
+            opencode/hy4-flash-free
+            opencode/tidepool-alpha-free
+            opencode/seaglass-alpha-free
+            opencode/iceman-free
+          )
+          MODELS=($(printf '%s\n' "${ALL_MODELS[@]}" | awk '!seen[$0]++'))
 
-          for CURRENT_MODEL in "${MODELS[@]}"; do
-            echo "===================================================="
-            echo "Attempting run with MODEL=$CURRENT_MODEL"
-            echo "===================================================="
+          PROMPT="$(printf 'Complete this task cleanly and thoroughly (inspect existing progress in the repo first so you continue from any prior commits without redoing completed work):\nOriginal Issue: %s\nLatest Comment / Manual Task: %s' \
+            "${ISSUE_BODY:-}" "${INPUT_TASK:-$COMMENT_BODY}")"
 
-            export MODEL="$CURRENT_MODEL"
+          for MODEL in "${MODELS[@]}"; do
+            echo "=================================================="
+            echo "Attempting run with OpenCode free model: $MODEL"
+            echo "=================================================="
 
-            set +e
-            opencode github run 2>&1 | tee /tmp/opencode_run.log
-            EXIT_CODE=${PIPESTATUS[0]}
-            set -e
+            if timeout 900 opencode run -m "$MODEL" "$PROMPT"; then
+              echo "Succeeded with model: $MODEL"
+              exit 0
+            fi
 
-            if [[ -n $(git status --porcelain) ]]; then
+            echo "Model $MODEL failed, timed out, or hit rate limit. Saving progress & falling back..."
+            if [ -n "$(git status --porcelain)" ]; then
               git add -A
-              git commit -m "feat(android): progress from $CURRENT_MODEL" || true
-              git push -u origin "$BRANCH" --force-with-lease || true
+              git commit -m "chore(android): partial progress from $MODEL" || true
+              git push -u origin "$BRANCH" || true
             fi
-
-            if grep -Eqi "429|rate.?limit|quota|token.?limit|context.?length|exceeded|model_not_found|overloaded|503|504" /tmp/opencode_run.log; then
-              echo "Limit or availability error hit on $CURRENT_MODEL. Cycling to next free model..."
-              sleep 5
-              continue
-            fi
-
-            if [ "$EXIT_CODE" -eq 0 ]; then
-              echo "Completed successfully using $CURRENT_MODEL!"
-              SUCCESS=1
-              break
-            else
-              echo "Non-limit error (exit code $EXIT_CODE) on $CURRENT_MODEL, trying next model..."
-              sleep 3
-            fi
+            sleep 3
           done
 
-          if [ "$SUCCESS" -ne 1 ]; then
-            echo "All free models in the rotation were exhausted."
-            exit 1
-          fi
+          echo "All OpenCode free models failed or hit quota limits."
+          exit 1
 
-      - name: Auto-Create or Update Pull Request
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit Progress & Auto-Create/Update PR
+        if: always()
         run: |
           DEFAULT_BRANCH=$(git remote show origin | awk '/HEAD branch/ {print $NF}')
           BRANCH="opencode/android-port"
-          ISSUE_NUM="${{ github.event.issue.number }}"
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "feat(android): 1:1 native Android port updates" || true
+          fi
+
+          git push -u origin "$BRANCH" || true
 
           if git diff --quiet "origin/$DEFAULT_BRANCH".."$BRANCH"; then
             echo "No new commits on $BRANCH compared to $DEFAULT_BRANCH."
             exit 0
           fi
 
-          EXISTING_PR=$(gh pr list --head "$BRANCH" --base "$DEFAULT_BRANCH" --json number -q '.[0].number')
-
-          if [ -z "$EXISTING_PR" ]; then
-            gh pr create \
-              --base "$DEFAULT_BRANCH" \
-              --head "$BRANCH" \
-              --title "feat(android): 1:1 Native Android APK Port" \
-              --body "Automated 1:1 Android port generated by OpenCode for issue #${ISSUE_NUM}. Loads loose files from \`/storage/emulated/0/Download/Zeq2\`."
-          else
-            gh pr comment "$EXISTING_PR" --body "Updated \`$BRANCH\` with latest OpenCode progress for issue #${ISSUE_NUM}."
-          fi
+          gh pr create \
+            --title "feat(android): 1:1 Native Android APK Port" \
+            --body "Automated 1:1 Android port generated by OpenCode agent." \
+            --base "$DEFAULT_BRANCH" \
+            --head "$BRANCH" || echo "PR already exists."
