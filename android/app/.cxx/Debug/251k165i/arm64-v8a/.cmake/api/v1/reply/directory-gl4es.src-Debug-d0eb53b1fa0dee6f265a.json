@@ -1,0 +1,62 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install"
+		],
+		"files" : 
+		[
+			"third_party/gl4es/src/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 228,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 232,
+				"parent" : 0
+			}
+		]
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "usr/lib/gl4es",
+			"paths" : 
+			[
+				"/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libGL.so"
+			],
+			"targetId" : "GL::@1c071795df7032075f94",
+			"targetIndex" : 0,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "usr/include/gl4es",
+			"paths" : 
+			[
+				"third_party/gl4es/src/../include/gl4esinit.h",
+				"third_party/gl4es/src/../include/gl4eshint.h"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "gl4es/src",
+		"source" : "third_party/gl4es/src"
+	}
+}

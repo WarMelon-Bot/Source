@@ -1,0 +1,10 @@
+/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja \
+  -C \
+  /home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/armeabi-v7a \
+  GL \
+  SDL2 \
+  cgame \
+  hidapi \
+  qagame \
+  ui \
+  zeq2

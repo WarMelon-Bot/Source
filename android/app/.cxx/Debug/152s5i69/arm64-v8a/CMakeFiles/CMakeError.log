@@ -1,0 +1,1012 @@
+Determining if the backtrace exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_da1b2 && [1/2] Building C object CMakeFiles/cmTC_da1b2.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_da1b2.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fPIE -MD -MT CMakeFiles/cmTC_da1b2.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_da1b2.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_da1b2.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'backtrace'
+    8 |   return ((int*)(&backtrace))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <execinfo.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef backtrace
+  return ((int*)(&backtrace))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Performing C SOURCE FILE Test HAVE_GCC_PREFERRED_STACK_BOUNDARY failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_ed19f && [1/2] Building C object CMakeFiles/cmTC_ed19f.dir/src.c.o
+FAILED: CMakeFiles/cmTC_ed19f.dir/src.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DHAVE_GCC_PREFERRED_STACK_BOUNDARY  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -mpreferred-stack-boundary=2 -fPIE -MD -MT CMakeFiles/cmTC_ed19f.dir/src.c.o -MF CMakeFiles/cmTC_ed19f.dir/src.c.o.d -o CMakeFiles/cmTC_ed19f.dir/src.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+clang: error: unknown argument: '-mpreferred-stack-boundary=2'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+int x = 0; int main(int argc, char **argv) {}
+Performing C SOURCE FILE Test HAVE_MMX failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_7288c && [1/2] Building C object CMakeFiles/cmTC_7288c.dir/src.c.o
+FAILED: CMakeFiles/cmTC_7288c.dir/src.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DHAVE_MMX  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -mmmx -fPIE -MD -MT CMakeFiles/cmTC_7288c.dir/src.c.o -MF CMakeFiles/cmTC_7288c.dir/src.c.o.d -o CMakeFiles/cmTC_7288c.dir/src.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+clang: error: unsupported option '-mmmx' for target 'aarch64-none-linux-android24'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+          #ifdef __MINGW32__
+          #include <_mingw.h>
+          #ifdef __MINGW64_VERSION_MAJOR
+          #include <intrin.h>
+          #else
+          #include <mmintrin.h>
+          #endif
+          #else
+          #include <mmintrin.h>
+          #endif
+          #ifndef __MMX__
+          #error Assembler CPP flag not enabled
+          #endif
+          int main(int argc, char **argv) { }
+Performing C SOURCE FILE Test HAVE_3DNOW failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_7e58e && [1/2] Building C object CMakeFiles/cmTC_7e58e.dir/src.c.o
+FAILED: CMakeFiles/cmTC_7e58e.dir/src.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DHAVE_3DNOW  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -m3dnow -fPIE -MD -MT CMakeFiles/cmTC_7e58e.dir/src.c.o -MF CMakeFiles/cmTC_7e58e.dir/src.c.o.d -o CMakeFiles/cmTC_7e58e.dir/src.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+clang: error: unsupported option '-m3dnow' for target 'aarch64-none-linux-android24'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+          #include <mm3dnow.h>
+          #ifndef __3dNOW__
+          #error Assembler CPP flag not enabled
+          #endif
+          int main(int argc, char **argv) {
+            void *p = 0;
+            _m_prefetch(p);
+          }
+Performing C SOURCE FILE Test HAVE_SSE failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_5f7fc && [1/2] Building C object CMakeFiles/cmTC_5f7fc.dir/src.c.o
+FAILED: CMakeFiles/cmTC_5f7fc.dir/src.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DHAVE_SSE  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -msse -fPIE -MD -MT CMakeFiles/cmTC_5f7fc.dir/src.c.o -MF CMakeFiles/cmTC_5f7fc.dir/src.c.o.d -o CMakeFiles/cmTC_5f7fc.dir/src.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+clang: error: unsupported option '-msse' for target 'aarch64-none-linux-android24'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+          #ifdef __MINGW32__
+          #include <_mingw.h>
+          #ifdef __MINGW64_VERSION_MAJOR
+          #include <intrin.h>
+          #else
+          #include <xmmintrin.h>
+          #endif
+          #else
+          #include <xmmintrin.h>
+          #endif
+          #ifndef __SSE__
+          #error Assembler CPP flag not enabled
+          #endif
+          int main(int argc, char **argv) { }
+Performing C SOURCE FILE Test HAVE_SSE2 failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_e130e && [1/2] Building C object CMakeFiles/cmTC_e130e.dir/src.c.o
+FAILED: CMakeFiles/cmTC_e130e.dir/src.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DHAVE_SSE2  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -msse2 -fPIE -MD -MT CMakeFiles/cmTC_e130e.dir/src.c.o -MF CMakeFiles/cmTC_e130e.dir/src.c.o.d -o CMakeFiles/cmTC_e130e.dir/src.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+clang: error: unsupported option '-msse2' for target 'aarch64-none-linux-android24'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+          #ifdef __MINGW32__
+          #include <_mingw.h>
+          #ifdef __MINGW64_VERSION_MAJOR
+          #include <intrin.h>
+          #else
+          #include <emmintrin.h>
+          #endif
+          #else
+          #include <emmintrin.h>
+          #endif
+          #ifndef __SSE2__
+          #error Assembler CPP flag not enabled
+          #endif
+          int main(int argc, char **argv) { }
+Performing C SOURCE FILE Test HAVE_SSE3 failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_dc294 && [1/2] Building C object CMakeFiles/cmTC_dc294.dir/src.c.o
+FAILED: CMakeFiles/cmTC_dc294.dir/src.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DHAVE_SSE3  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -msse3 -fPIE -MD -MT CMakeFiles/cmTC_dc294.dir/src.c.o -MF CMakeFiles/cmTC_dc294.dir/src.c.o.d -o CMakeFiles/cmTC_dc294.dir/src.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+clang: error: unsupported option '-msse3' for target 'aarch64-none-linux-android24'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+          #ifdef __MINGW32__
+          #include <_mingw.h>
+          #ifdef __MINGW64_VERSION_MAJOR
+          #include <intrin.h>
+          #else
+          #include <pmmintrin.h>
+          #endif
+          #else
+          #include <pmmintrin.h>
+          #endif
+          #ifndef __SSE3__
+          #error Assembler CPP flag not enabled
+          #endif
+          int main(int argc, char **argv) { }
+Determining if the include file immintrin.h exists failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_36a23 && [1/2] Building C object CMakeFiles/cmTC_36a23.dir/CheckIncludeFile.c.o
+FAILED: CMakeFiles/cmTC_36a23.dir/CheckIncludeFile.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_36a23.dir/CheckIncludeFile.c.o -MF CMakeFiles/cmTC_36a23.dir/CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_36a23.dir/CheckIncludeFile.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+In file included from /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/immintrin.h:14:2: error: "This header is only meant to be used on x86 and x64 architecture"
+   14 | #error "This header is only meant to be used on x86 and x64 architecture"
+      |  ^
+In file included from /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:
+In file included from /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/immintrin.h:17:
+In file included from /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/x86gprintrin.h:15:
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/hresetintrin.h:42:27: error: invalid input constraint 'a' in asm
+   42 |   __asm__ ("hreset $0" :: "a"(__eax));
+      |                           ^
+In file included from /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:
+In file included from /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/immintrin.h:21:
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:14:2: error: "This header is only meant to be used on x86 and x64 architecture"
+   14 | #error "This header is only meant to be used on x86 and x64 architecture"
+      |  ^
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:56:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+   56 |     return (__m64)__builtin_ia32_vec_init_v2si(__i, 0);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:135:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  135 |     return (__m64)__builtin_ia32_packsswb((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:165:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  165 |     return (__m64)__builtin_ia32_packssdw((__v2si)__m1, (__v2si)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:195:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  195 |     return (__m64)__builtin_ia32_packuswb((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:222:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  222 |     return (__m64)__builtin_ia32_punpckhbw((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:245:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  245 |     return (__m64)__builtin_ia32_punpckhwd((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:266:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  266 |     return (__m64)__builtin_ia32_punpckhdq((__v2si)__m1, (__v2si)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:293:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  293 |     return (__m64)__builtin_ia32_punpcklbw((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:316:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  316 |     return (__m64)__builtin_ia32_punpcklwd((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:337:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  337 |     return (__m64)__builtin_ia32_punpckldq((__v2si)__m1, (__v2si)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:358:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  358 |     return (__m64)__builtin_ia32_paddb((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:379:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  379 |     return (__m64)__builtin_ia32_paddw((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:400:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  400 |     return (__m64)__builtin_ia32_paddd((__v2si)__m1, (__v2si)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:422:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  422 |     return (__m64)__builtin_ia32_paddsb((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:445:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  445 |     return (__m64)__builtin_ia32_paddsw((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/include/mmintrin.h:467:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  467 |     return (__m64)__builtin_ia32_paddusb((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+ninja: build stopped: subcommand failed.
+
+
+
+Performing C SOURCE FILE Test HAVE_ALTIVEC_H_HDR failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_569db && [1/2] Building C object CMakeFiles/cmTC_569db.dir/src.c.o
+FAILED: CMakeFiles/cmTC_569db.dir/src.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DHAVE_ALTIVEC_H_HDR  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -maltivec -fPIE -MD -MT CMakeFiles/cmTC_569db.dir/src.c.o -MF CMakeFiles/cmTC_569db.dir/src.c.o.d -o CMakeFiles/cmTC_569db.dir/src.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+clang: error: unsupported option '-maltivec' for target 'aarch64-none-linux-android24'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+          #include <altivec.h>
+          vector unsigned int vzero() {
+              return vec_splat_u32(0);
+          }
+          int main(int argc, char **argv) { }
+Performing C SOURCE FILE Test HAVE_ALTIVEC failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_835c1 && [1/2] Building C object CMakeFiles/cmTC_835c1.dir/src.c.o
+FAILED: CMakeFiles/cmTC_835c1.dir/src.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DHAVE_ALTIVEC  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -maltivec -fPIE -MD -MT CMakeFiles/cmTC_835c1.dir/src.c.o -MF CMakeFiles/cmTC_835c1.dir/src.c.o.d -o CMakeFiles/cmTC_835c1.dir/src.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+clang: error: unsupported option '-maltivec' for target 'aarch64-none-linux-android24'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+          vector unsigned int vzero() {
+              return vec_splat_u32(0);
+          }
+          int main(int argc, char **argv) { }
+Determining if the include file libunwind.h exists failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_349ad && [1/2] Building C object CMakeFiles/cmTC_349ad.dir/CheckIncludeFile.c.o
+FAILED: CMakeFiles/cmTC_349ad.dir/CheckIncludeFile.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_349ad.dir/CheckIncludeFile.c.o -MF CMakeFiles/cmTC_349ad.dir/CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_349ad.dir/CheckIncludeFile.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:10: fatal error: 'libunwind.h' file not found
+    1 | #include <libunwind.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+
+Determining if the bcopy exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_ca6df && [1/2] Building C object CMakeFiles/cmTC_ca6df.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_ca6df.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_ca6df.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_ca6df.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_ca6df.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: call to undeclared library function 'bcopy' with type 'void (const void *, void *, unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   14 |   return ((int*)(&bcopy))[argc];
+      |                   ^
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: note: include the header <strings.h> or explicitly provide a declaration for 'bcopy'
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef bcopy
+  return ((int*)(&bcopy))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _strrev exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_5e9ea && [1/2] Building C object CMakeFiles/cmTC_5e9ea.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_5e9ea.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_5e9ea.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_5e9ea.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_5e9ea.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_strrev'; did you mean 'strsep'?
+   14 |   return ((int*)(&_strrev))[argc];
+      |                   ^~~~~~~
+      |                   strsep
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/string.h:182:17: note: 'strsep' declared here
+  182 | char* _Nullable strsep(char* _Nullable * _Nonnull __s_ptr, const char* _Nonnull __delimiter);
+      |                 ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _strrev
+  return ((int*)(&_strrev))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _strupr exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_d149f && [1/2] Building C object CMakeFiles/cmTC_d149f.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_d149f.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_d149f.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_d149f.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_d149f.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_strupr'
+   14 |   return ((int*)(&_strupr))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _strupr
+  return ((int*)(&_strupr))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _strlwr exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_8f5c6 && [1/2] Building C object CMakeFiles/cmTC_8f5c6.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_8f5c6.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_8f5c6.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_8f5c6.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_8f5c6.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_strlwr'; did you mean 'strstr'?
+   14 |   return ((int*)(&_strlwr))[argc];
+      |                   ^~~~~~~
+      |                   strstr
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/string.h:117:17: note: 'strstr' declared here
+  117 | char* _Nullable strstr(const char* _Nonnull __haystack, const char* _Nonnull __needle) __attribute_pure__;
+      |                 ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _strlwr
+  return ((int*)(&_strlwr))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the index exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_b5594 && [1/2] Building C object CMakeFiles/cmTC_b5594.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_b5594.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_b5594.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_b5594.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_b5594.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: call to undeclared library function 'index' with type 'char *(const char *, int)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   14 |   return ((int*)(&index))[argc];
+      |                   ^
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: note: include the header <strings.h> or explicitly provide a declaration for 'index'
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef index
+  return ((int*)(&index))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the rindex exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_10955 && [1/2] Building C object CMakeFiles/cmTC_10955.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_10955.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_10955.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_10955.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_10955.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: call to undeclared library function 'rindex' with type 'char *(const char *, int)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   14 |   return ((int*)(&rindex))[argc];
+      |                   ^
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: note: include the header <strings.h> or explicitly provide a declaration for 'rindex'
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef rindex
+  return ((int*)(&rindex))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the itoa exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_f310a && [1/2] Building C object CMakeFiles/cmTC_f310a.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_f310a.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_f310a.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_f310a.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_f310a.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier 'itoa'
+   14 |   return ((int*)(&itoa))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef itoa
+  return ((int*)(&itoa))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _ltoa exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_dedc3 && [1/2] Building C object CMakeFiles/cmTC_dedc3.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_dedc3.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_dedc3.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_dedc3.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_dedc3.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_ltoa'
+   14 |   return ((int*)(&_ltoa))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _ltoa
+  return ((int*)(&_ltoa))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _uitoa exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_84c13 && [1/2] Building C object CMakeFiles/cmTC_84c13.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_84c13.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_84c13.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_84c13.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_84c13.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_uitoa'
+   14 |   return ((int*)(&_uitoa))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _uitoa
+  return ((int*)(&_uitoa))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _ultoa exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_5e0a0 && [1/2] Building C object CMakeFiles/cmTC_5e0a0.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_5e0a0.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_5e0a0.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_5e0a0.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_5e0a0.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_ultoa'
+   14 |   return ((int*)(&_ultoa))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _ultoa
+  return ((int*)(&_ultoa))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _i64toa exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_99dd8 && [1/2] Building C object CMakeFiles/cmTC_99dd8.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_99dd8.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_99dd8.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_99dd8.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_99dd8.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_i64toa'
+   14 |   return ((int*)(&_i64toa))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _i64toa
+  return ((int*)(&_i64toa))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _ui64toa exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_b031e && [1/2] Building C object CMakeFiles/cmTC_b031e.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_b031e.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_b031e.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_b031e.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_b031e.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_ui64toa'
+   14 |   return ((int*)(&_ui64toa))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _ui64toa
+  return ((int*)(&_ui64toa))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _stricmp exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_c4b66 && [1/2] Building C object CMakeFiles/cmTC_c4b66.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_c4b66.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_c4b66.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_c4b66.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_c4b66.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_stricmp'
+   14 |   return ((int*)(&_stricmp))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _stricmp
+  return ((int*)(&_stricmp))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _strnicmp exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_0620d && [1/2] Building C object CMakeFiles/cmTC_0620d.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_0620d.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_0620d.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_0620d.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_0620d.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_strnicmp'; did you mean 'strncmp'?
+   14 |   return ((int*)(&_strnicmp))[argc];
+      |                   ^~~~~~~~~
+      |                   strncmp
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/string.h:173:5: note: 'strncmp' declared here
+  173 | int strncmp(const char* _Nonnull __lhs, const char* _Nonnull __rhs, size_t __n) __attribute_pure__;
+      |     ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _strnicmp
+  return ((int*)(&_strnicmp))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _wcsdup exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_fb7be && [1/2] Building C object CMakeFiles/cmTC_fb7be.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_fb7be.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_fb7be.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_fb7be.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_fb7be.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_wcsdup'; did you mean 'wcsdup'?
+   14 |   return ((int*)(&_wcsdup))[argc];
+      |                   ^~~~~~~
+      |                   wcsdup
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/wchar.h:181:20: note: 'wcsdup' declared here
+  181 | wchar_t* _Nullable wcsdup(const wchar_t* _Nonnull __s);
+      |                    ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _wcsdup
+  return ((int*)(&_wcsdup))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _wcsicmp exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_0d508 && [1/2] Building C object CMakeFiles/cmTC_0d508.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_0d508.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_0d508.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_0d508.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_0d508.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_wcsicmp'
+   14 |   return ((int*)(&_wcsicmp))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _wcsicmp
+  return ((int*)(&_wcsicmp))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the _wcsnicmp exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_101b2 && [1/2] Building C object CMakeFiles/cmTC_101b2.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_101b2.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_101b2.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_101b2.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_101b2.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:14:19: error: use of undeclared identifier '_wcsnicmp'; did you mean 'wcsncmp'?
+   14 |   return ((int*)(&_wcsnicmp))[argc];
+      |                   ^~~~~~~~~
+      |                   wcsncmp
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/wchar.h:107:5: note: 'wcsncmp' declared here
+  107 | int wcsncmp(const wchar_t* _Nonnull __lhs, const wchar_t* _Nonnull __rhs, size_t __n);
+      |     ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stddef.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <float.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef _wcsnicmp
+  return ((int*)(&_wcsnicmp))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the sysctlbyname exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_edd9a && [1/2] Building C object CMakeFiles/cmTC_edd9a.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_edd9a.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_edd9a.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_edd9a.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_edd9a.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:3:10: fatal error: 'sys/sysctl.h' file not found
+    3 | #include <sys/sysctl.h>
+      |          ^~~~~~~~~~~~~~
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/types.h>
+#include <sys/sysctl.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef sysctlbyname
+  return ((int*)(&sysctlbyname))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the elf_aux_info exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_bfc36 && [1/2] Building C object CMakeFiles/cmTC_bfc36.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_bfc36.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_bfc36.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_bfc36.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_bfc36.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'elf_aux_info'
+    8 |   return ((int*)(&elf_aux_info))[argc];
+      |                   ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/auxv.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef elf_aux_info
+  return ((int*)(&elf_aux_info))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the function iconv_open exists in the iconv failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_f2d72 && [1/2] Building C object CMakeFiles/cmTC_f2d72.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_f2d72
+FAILED: cmTC_f2d72 
+: && /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -DCHECK_FUNCTION_EXISTS=iconv_open -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments CMakeFiles/cmTC_f2d72.dir/CheckFunctionExists.c.o -o cmTC_f2d72  -liconv  -latomic -lm && :
+ld.lld: error: unable to find library -liconv
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: subcommand failed.
+
+
+
+Determining if the function iconv_open exists in the c failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_160b3 && [1/2] Building C object CMakeFiles/cmTC_160b3.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_160b3
+FAILED: cmTC_160b3 
+: && /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos" -DCHECK_FUNCTION_EXISTS=iconv_open -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments CMakeFiles/cmTC_160b3.dir/CheckFunctionExists.c.o -o cmTC_160b3  -lc  -latomic -lm && :
+ld.lld: error: undefined symbol: iconv_open
+>>> referenced by CheckFunctionExists.c:17 (/usr/local/lib/android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CheckFunctionExists.c:17)
+>>>               CMakeFiles/cmTC_160b3.dir/CheckFunctionExists.c.o:(main)
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: subcommand failed.
+
+
+
+Determining if the alloca exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_dbae7 && [1/2] Building C object CMakeFiles/cmTC_dbae7.dir/CheckSymbolExists.c.o
+FAILED: CMakeFiles/cmTC_dbae7.dir/CheckSymbolExists.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE -MD -MT CMakeFiles/cmTC_dbae7.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_dbae7.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_dbae7.dir/CheckSymbolExists.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: call to undeclared library function 'alloca' with type 'void *(unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    8 |   return ((int*)(&alloca))[argc];
+      |                   ^
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: note: include the header <stdlib.h> or explicitly provide a declaration for 'alloca'
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+File /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <malloc.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef alloca
+  return ((int*)(&alloca))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Performing C SOURCE FILE Test HAVE_ARM_MODE failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_7e7f4 && [1/2] Building C object CMakeFiles/cmTC_7e7f4.dir/src.c.o
+FAILED: CMakeFiles/cmTC_7e7f4.dir/src.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DHAVE_ARM_MODE  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  -fPIE   -marm -MD -MT CMakeFiles/cmTC_7e7f4.dir/src.c.o -MF CMakeFiles/cmTC_7e7f4.dir/src.c.o.d -o CMakeFiles/cmTC_7e7f4.dir/src.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+clang: error: unsupported option '-mno-thumb' for target 'aarch64-none-linux-android24'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+int main(void) { return 0; }
+Determining if files pthread_np.h exist failed with the following output:
+Change Dir: /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja cmTC_1d5b8 && [1/2] Building C object CMakeFiles/cmTC_1d5b8.dir/HAVE_PTHREAD_NP_H.c.o
+FAILED: CMakeFiles/cmTC_1d5b8.dir/HAVE_PTHREAD_NP_H.c.o 
+/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos"  "-I/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/hidapi/hidapi"    -fPIE -MD -MT CMakeFiles/cmTC_1d5b8.dir/HAVE_PTHREAD_NP_H.c.o -MF CMakeFiles/cmTC_1d5b8.dir/HAVE_PTHREAD_NP_H.c.o.d -o CMakeFiles/cmTC_1d5b8.dir/HAVE_PTHREAD_NP_H.c.o -c /home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_NP_H.c
+/home/runner/work/Source/Source/android/app/.cxx/Debug/152s5i69/arm64-v8a/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_NP_H.c:2:10: fatal error: 'pthread_np.h' file not found
+    2 | #include <pthread_np.h>
+      |          ^~~~~~~~~~~~~~
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+Source:
+/* */
+#include <pthread_np.h>
+
+
+int main(void){return 0;}
+

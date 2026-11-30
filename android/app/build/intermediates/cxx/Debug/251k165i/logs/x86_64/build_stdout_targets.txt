@@ -1,0 +1,2 @@
+ninja: Entering directory `/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/x86_64'
+ninja: no work to do.

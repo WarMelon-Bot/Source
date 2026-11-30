@@ -611,6 +611,26 @@ vm_t *VM_Create( const char *module, intptr_t (*systemCalls)(intptr_t *),
 
 	Q_strncpyz(vm->name, module, sizeof(vm->name));
 
+#ifdef __ANDROID__
+	/* Android has no QVM JIT for ARM64.  The game modules are compiled as
+	 * native shared objects and live in ApplicationInfo.nativeLibraryDir. */
+	{
+		extern const char *Sys_AndroidNativeLibraryDir(void);
+		const char *nativeDir = Sys_AndroidNativeLibraryDir();
+		if (nativeDir && *nativeDir) {
+			char libPath[MAX_OSPATH];
+			Com_sprintf(libPath, sizeof(libPath), "%s/lib%s" ARCH_STRING DLL_EXT,
+				nativeDir, module);
+			Com_Printf("Trying native game module %s\n", libPath);
+			vm->dllHandle = Sys_LoadGameDll(libPath, &vm->entryPoint, VM_DllSyscall);
+			if (vm->dllHandle) {
+				vm->systemCall = systemCalls;
+				return vm;
+			}
+		}
+	}
+#endif
+
 	do
 	{
 		retval = FS_FindVM(&startSearch, filename, sizeof(filename), module, (interpret == VMI_NATIVE));

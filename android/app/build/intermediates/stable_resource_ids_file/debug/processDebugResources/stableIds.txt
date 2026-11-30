@@ -1,0 +1,5 @@
+com.zeq2lite:string/storage_permission_message = 0x7f020001
+com.zeq2lite:style/Zeq2Theme = 0x7f030000
+com.zeq2lite:string/storage_permission_title = 0x7f020002
+com.zeq2lite:string/app_name = 0x7f020000
+com.zeq2lite:drawable/ic_launcher = 0x7f010000

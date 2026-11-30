@@ -519,6 +519,26 @@ void *Sys_LoadDll(const char *name, qboolean useSystemLib)
 		Com_Printf("Trying to load \"%s\"...\n", name);
 		dllhandle = Sys_LoadLibrary(name);
 	}
+
+#ifdef __ANDROID__
+	/* On Android native modules are shipped in the app's nativeLibraryDir.
+	 * dlopen() (via SDL_LoadObject) needs an absolute path there. */
+	if(!dllhandle)
+	{
+		extern const char *Sys_AndroidNativeLibraryDir(void);
+		const char *nativeDir = Sys_AndroidNativeLibraryDir();
+		if(nativeDir && *nativeDir)
+		{
+			char libPath[MAX_OSPATH];
+			int len = Com_sprintf(libPath, sizeof(libPath), "%s/%s", nativeDir, name);
+			if(len < sizeof(libPath))
+			{
+				Com_Printf("Trying to load \"%s\" from native library directory...\n", name);
+				dllhandle = Sys_LoadLibrary(libPath);
+			}
+		}
+	}
+#endif
 	
 	if(!dllhandle)
 	{
@@ -594,7 +614,21 @@ void *Sys_LoadGameDll(const char *name,
 	}
 
 	Com_Printf( "Loading DLL file: %s\n", name);
-	libHandle = Sys_LoadLibrary(name);
+#ifdef __ANDROID__
+	if(name[0] != '/' && name[0] != '.')
+	{
+		extern const char *Sys_AndroidNativeLibraryDir(void);
+		const char *nativeDir = Sys_AndroidNativeLibraryDir();
+		if(nativeDir && *nativeDir)
+		{
+			char libPath[MAX_OSPATH];
+			if(Com_sprintf(libPath, sizeof(libPath), "%s/%s", nativeDir, name) < sizeof(libPath))
+				libHandle = Sys_LoadLibrary(libPath);
+		}
+	}
+	else
+#endif
+		libHandle = Sys_LoadLibrary(name);
 
 	if(!libHandle)
 	{

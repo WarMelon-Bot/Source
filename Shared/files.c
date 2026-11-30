@@ -3250,20 +3250,35 @@ FS_Startup
 static void FS_Startup( const char *gameName )
 {
 	const char *homePath;
+#ifdef __ANDROID__
+	extern const char *Sys_AndroidLooseBasePath(void);
+	extern const char *Sys_AndroidHomePath(void);
+#endif
 
 	Com_Printf( "----- FS_Startup -----\n" );
 
 	fs_packFiles = 0;
 
 	fs_debug = Cvar_Get( "fs_debug", "0", 0 );
+#ifdef __ANDROID__
+	/* Android: loose files in Download/Zeq2 have priority, while config and
+	 * screenshots live in SDL's app-specific external storage directory. */
+	fs_basepath = Cvar_Get ("fs_basepath", Sys_AndroidLooseBasePath(), CVAR_INIT|CVAR_PROTECTED );
+#else
 	fs_basepath = Cvar_Get ("fs_basepath", Sys_DefaultInstallPath(), CVAR_INIT|CVAR_PROTECTED );
+#endif
 	fs_basegame = Cvar_Get ("fs_basegame", "", CVAR_INIT );
 	homePath = Sys_DefaultHomePath();
 	if (!homePath || !homePath[0]) {
 		homePath = fs_basepath->string;
 	}
+#ifdef __ANDROID__
+	fs_homepath = Cvar_Get ("fs_homepath", Sys_AndroidHomePath(), CVAR_INIT|CVAR_PROTECTED );
+	fs_gamedirvar = Cvar_Get ("fs_game", "zeq2", CVAR_INIT|CVAR_SYSTEMINFO );
+#else
 	fs_homepath = Cvar_Get ("fs_homepath", Sys_DefaultInstallPath(), CVAR_INIT|CVAR_PROTECTED );
 	fs_gamedirvar = Cvar_Get ("fs_game", "", CVAR_INIT|CVAR_SYSTEMINFO );
+#endif
 
 	if (!gameName[0]) {
 		Cvar_ForceReset( "com_basegame" );
@@ -3700,7 +3715,16 @@ void FS_InitFilesystem( void ) {
 	// busted and error out now, rather than getting an unreadable
 	// graphics screen when the font fails to load
 	if ( FS_ReadFile( "default.cfg", NULL ) <= 0 ) {
+#ifdef __ANDROID__
+		extern const char *Sys_AndroidLooseBasePath(void);
+		extern const char *Sys_AndroidHomePath(void);
+		Com_Error( ERR_FATAL,
+			"Couldn't load default.cfg. Place the Zeq2-Lite game data (.pk3 files "
+			"or an unpacked zeq2/ folder) in %s/zeq2 or in %s/zeq2",
+			Sys_AndroidLooseBasePath(), Sys_AndroidHomePath() );
+#else
 		Com_Error( ERR_FATAL, "Couldn't load default.cfg" );
+#endif
 	}
 
 	Q_strncpyz(lastValidBase, fs_basepath->string, sizeof(lastValidBase));

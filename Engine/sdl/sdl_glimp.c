@@ -30,6 +30,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#ifdef __ANDROID__
+#include <dlfcn.h>
+#endif
 
 #include "../renderercommon/tr_common.h"
 #include "../sys/sys_local.h"
@@ -243,6 +246,18 @@ static qboolean GLimp_GetProcAddresses( qboolean fixedFunction ) {
 
 #ifdef __SDL_NOGETPROCADDR__
 #define GLE( ret, name, ... ) qgl##name = gl#name;
+#elif defined(__ANDROID__)
+/* SDL's EGL GetProcAddress only searches libEGL.  gl4es exports the desktop
+ * GL entry points from libGL.so, which is loaded before SDL2 by SDLActivity,
+ * so look them up in the global symbol namespace as a fallback. */
+#define GLE( ret, name, ... ) qgl##name = (name##proc *) SDL_GL_GetProcAddress("gl" #name); \
+	if ( qgl##name == NULL ) { \
+		qgl##name = (name##proc *) dlsym(RTLD_DEFAULT, "gl" #name); \
+	} \
+	if ( qgl##name == NULL ) { \
+		ri.Printf( PRINT_ALL, "ERROR: Missing OpenGL function %s\n", "gl" #name ); \
+		success = qfalse; \
+	}
 #else
 #define GLE( ret, name, ... ) qgl##name = (name##proc *) SDL_GL_GetProcAddress("gl" #name); \
 	if ( qgl##name == NULL ) { \
@@ -996,6 +1011,33 @@ void GLimp_Init( qboolean fixedFunction )
 	r_sdlDriver = ri.Cvar_Get( "r_sdlDriver", "", CVAR_ROM );
 	r_allowResize = ri.Cvar_Get( "r_allowResize", "0", CVAR_ARCHIVE | CVAR_LATCH );
 	r_centerWindow = ri.Cvar_Get( "r_centerWindow", "0", CVAR_ARCHIVE | CVAR_LATCH );
+
+#ifdef __ANDROID__
+	/* Android has a single full-screen EGL display.  Ask SDL for an ES2
+	 * context with the same depth/stencil buffers as the desktop renderer
+	 * expects, and size the viewport from the native display resolution. */
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES );
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_MAJOR_VERSION, 2 );
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_MINOR_VERSION, 0 );
+	SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 8 );
+	SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 8 );
+	SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 8 );
+	SDL_GL_SetAttribute( SDL_GL_ALPHA_SIZE, 8 );
+	SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 24 );
+	SDL_GL_SetAttribute( SDL_GL_STENCIL_SIZE, 8 );
+	SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
+
+	ri.Cvar_Set( "r_mode", "-1" );
+	{
+		SDL_DisplayMode displayMode;
+		if ( SDL_GetCurrentDisplayMode( 0, &displayMode ) == 0 &&
+			displayMode.w > 0 && displayMode.h > 0 ) {
+			ri.Cvar_Set( "r_customwidth", va( "%d", displayMode.w ) );
+			ri.Cvar_Set( "r_customheight", va( "%d", displayMode.h ) );
+			ri.Printf( PRINT_ALL, "Android display: %dx%d\n", displayMode.w, displayMode.h );
+		}
+	}
+#endif
 
 	if( ri.Cvar_VariableIntegerValue( "com_abnormalExit" ) )
 	{

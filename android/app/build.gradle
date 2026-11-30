@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+def requestedAbis = project.findProperty('zeq2Abis')?.split(',')?.collect { it.trim() }?.findAll { it }
+
+android {
+    namespace 'com.zeq2lite'
+    compileSdk 34
+    ndkVersion '26.3.11579264'
+
+    defaultConfig {
+        applicationId 'com.zeq2lite'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.36-android'
+
+        ndk {
+            abiFilters = (requestedAbis && !requestedAbis.isEmpty()) ? requestedAbis : ['arm64-v8a', 'armeabi-v7a', 'x86_64']
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_shared',
+                          '-DANDROID_PLATFORM=android-24'
+                cppFlags '-std=c++11'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            jniDebuggable true
+        }
+        release {
+            minifyEnabled false
+            debuggable false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+
+    splits {
+        abi {
+            enable false
+        }
+    }
+}

@@ -1,0 +1,107 @@
+{
+  "buildFiles": [
+    "/home/runner/work/Source/Source/android/app/src/main/cpp/CMakeLists.txt",
+    "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/CMakeLists.txt",
+    "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/cmake/macros.cmake",
+    "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/cmake/sdlchecks.cmake",
+    "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/include/SDL_config.h.cmake",
+    "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/gl4es/CMakeLists.txt",
+    "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/gl4es/src/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "GL::@1c071795df7032075f94": {
+      "toolchain": "toolchain",
+      "abi": "x86_64",
+      "artifactName": "GL",
+      "output": "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libGL.so",
+      "runtimeFiles": []
+    },
+    "SDL2::@64fabd2bc978e414570d": {
+      "toolchain": "toolchain",
+      "abi": "x86_64",
+      "artifactName": "SDL2",
+      "output": "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libSDL2.so",
+      "runtimeFiles": [
+        "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libhidapi.so"
+      ]
+    },
+    "SDL2main::@64fabd2bc978e414570d": {
+      "toolchain": "toolchain",
+      "abi": "x86_64",
+      "artifactName": "SDL2main",
+      "output": "/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/x86_64/SDL2/libSDL2main.a"
+    },
+    "cgame::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "x86_64",
+      "artifactName": "cgame",
+      "output": "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libcgamex86_64.so",
+      "runtimeFiles": [
+        "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libzeq2.so",
+        "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libSDL2.so"
+      ]
+    },
+    "hidapi::@64fabd2bc978e414570d": {
+      "toolchain": "toolchain",
+      "abi": "x86_64",
+      "artifactName": "hidapi",
+      "output": "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libhidapi.so",
+      "runtimeFiles": []
+    },
+    "qagame::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "x86_64",
+      "artifactName": "qagame",
+      "output": "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libgamex86_64.so",
+      "runtimeFiles": [
+        "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libzeq2.so",
+        "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libSDL2.so"
+      ]
+    },
+    "ui::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "x86_64",
+      "artifactName": "ui",
+      "output": "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libuix86_64.so",
+      "runtimeFiles": [
+        "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libzeq2.so",
+        "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libSDL2.so"
+      ]
+    },
+    "zeq2::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "x86_64",
+      "artifactName": "zeq2",
+      "output": "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libzeq2.so",
+      "runtimeFiles": [
+        "/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/x86_64/libSDL2.so"
+      ]
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "/usr/local/lib/android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/linux-x86_64/bin/clang.lld",
+      "cppCompilerExecutable": "/usr/local/lib/android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++.lld"
+    }
+  },
+  "cFileExtensions": [
+    "c"
+  ],
+  "cppFileExtensions": [
+    "cpp"
+  ]
+}
