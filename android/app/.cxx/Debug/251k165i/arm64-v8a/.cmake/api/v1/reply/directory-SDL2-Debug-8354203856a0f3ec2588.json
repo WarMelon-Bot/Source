@@ -1,0 +1,268 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install"
+		],
+		"files" : 
+		[
+			"third_party/SDL2/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2674,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2692,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2697,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2712,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2737,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2740,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2742,
+				"parent" : 0
+			}
+		]
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libSDL2.so"
+			],
+			"targetId" : "SDL2::@64fabd2bc978e414570d",
+			"targetIndex" : 1,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"SDL2/libSDL2main.a"
+			],
+			"targetId" : "SDL2main::@64fabd2bc978e414570d",
+			"targetIndex" : 2,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libhidapi.so"
+			],
+			"targetId" : "hidapi::@64fabd2bc978e414570d",
+			"targetIndex" : 4,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "lib/cmake/SDL2",
+			"exportName" : "SDL2Targets",
+			"exportTargets" : 
+			[
+				{
+					"id" : "SDL2::@64fabd2bc978e414570d",
+					"index" : 1
+				},
+				{
+					"id" : "SDL2main::@64fabd2bc978e414570d",
+					"index" : 2
+				},
+				{
+					"id" : "hidapi::@64fabd2bc978e414570d",
+					"index" : 4
+				}
+			],
+			"paths" : 
+			[
+				"SDL2/CMakeFiles/Export/lib/cmake/SDL2/SDL2Targets.cmake"
+			],
+			"type" : "export"
+		},
+		{
+			"backtrace" : 3,
+			"component" : "Devel",
+			"destination" : "lib/cmake/SDL2",
+			"paths" : 
+			[
+				"third_party/SDL2/SDL2Config.cmake",
+				"/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/arm64-v8a/SDL2ConfigVersion.cmake"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "include/SDL2",
+			"paths" : 
+			[
+				"third_party/SDL2/include/SDL.h",
+				"third_party/SDL2/include/SDL_assert.h",
+				"third_party/SDL2/include/SDL_atomic.h",
+				"third_party/SDL2/include/SDL_audio.h",
+				"third_party/SDL2/include/SDL_bits.h",
+				"third_party/SDL2/include/SDL_blendmode.h",
+				"third_party/SDL2/include/SDL_clipboard.h",
+				"third_party/SDL2/include/SDL_config_android.h",
+				"third_party/SDL2/include/SDL_config_iphoneos.h",
+				"third_party/SDL2/include/SDL_config_macosx.h",
+				"third_party/SDL2/include/SDL_config_minimal.h",
+				"third_party/SDL2/include/SDL_config_os2.h",
+				"third_party/SDL2/include/SDL_config_pandora.h",
+				"third_party/SDL2/include/SDL_config_psp.h",
+				"third_party/SDL2/include/SDL_config_windows.h",
+				"third_party/SDL2/include/SDL_config_winrt.h",
+				"third_party/SDL2/include/SDL_config_wiz.h",
+				"third_party/SDL2/include/SDL_copying.h",
+				"third_party/SDL2/include/SDL_cpuinfo.h",
+				"third_party/SDL2/include/SDL_egl.h",
+				"third_party/SDL2/include/SDL_endian.h",
+				"third_party/SDL2/include/SDL_error.h",
+				"third_party/SDL2/include/SDL_events.h",
+				"third_party/SDL2/include/SDL_filesystem.h",
+				"third_party/SDL2/include/SDL_gamecontroller.h",
+				"third_party/SDL2/include/SDL_gesture.h",
+				"third_party/SDL2/include/SDL_haptic.h",
+				"third_party/SDL2/include/SDL_hints.h",
+				"third_party/SDL2/include/SDL_joystick.h",
+				"third_party/SDL2/include/SDL_keyboard.h",
+				"third_party/SDL2/include/SDL_keycode.h",
+				"third_party/SDL2/include/SDL_loadso.h",
+				"third_party/SDL2/include/SDL_locale.h",
+				"third_party/SDL2/include/SDL_log.h",
+				"third_party/SDL2/include/SDL_main.h",
+				"third_party/SDL2/include/SDL_messagebox.h",
+				"third_party/SDL2/include/SDL_metal.h",
+				"third_party/SDL2/include/SDL_misc.h",
+				"third_party/SDL2/include/SDL_mouse.h",
+				"third_party/SDL2/include/SDL_mutex.h",
+				"third_party/SDL2/include/SDL_name.h",
+				"third_party/SDL2/include/SDL_opengl.h",
+				"third_party/SDL2/include/SDL_opengl_glext.h",
+				"third_party/SDL2/include/SDL_opengles.h",
+				"third_party/SDL2/include/SDL_opengles2.h",
+				"third_party/SDL2/include/SDL_opengles2_gl2.h",
+				"third_party/SDL2/include/SDL_opengles2_gl2ext.h",
+				"third_party/SDL2/include/SDL_opengles2_gl2platform.h",
+				"third_party/SDL2/include/SDL_opengles2_khrplatform.h",
+				"third_party/SDL2/include/SDL_pixels.h",
+				"third_party/SDL2/include/SDL_platform.h",
+				"third_party/SDL2/include/SDL_power.h",
+				"third_party/SDL2/include/SDL_quit.h",
+				"third_party/SDL2/include/SDL_rect.h",
+				"third_party/SDL2/include/SDL_render.h",
+				"third_party/SDL2/include/SDL_revision.h",
+				"third_party/SDL2/include/SDL_rwops.h",
+				"third_party/SDL2/include/SDL_scancode.h",
+				"third_party/SDL2/include/SDL_sensor.h",
+				"third_party/SDL2/include/SDL_shape.h",
+				"third_party/SDL2/include/SDL_stdinc.h",
+				"third_party/SDL2/include/SDL_surface.h",
+				"third_party/SDL2/include/SDL_system.h",
+				"third_party/SDL2/include/SDL_syswm.h",
+				"third_party/SDL2/include/SDL_test.h",
+				"third_party/SDL2/include/SDL_test_assert.h",
+				"third_party/SDL2/include/SDL_test_common.h",
+				"third_party/SDL2/include/SDL_test_compare.h",
+				"third_party/SDL2/include/SDL_test_crc32.h",
+				"third_party/SDL2/include/SDL_test_font.h",
+				"third_party/SDL2/include/SDL_test_fuzzer.h",
+				"third_party/SDL2/include/SDL_test_harness.h",
+				"third_party/SDL2/include/SDL_test_images.h",
+				"third_party/SDL2/include/SDL_test_log.h",
+				"third_party/SDL2/include/SDL_test_md5.h",
+				"third_party/SDL2/include/SDL_test_memory.h",
+				"third_party/SDL2/include/SDL_test_random.h",
+				"third_party/SDL2/include/SDL_thread.h",
+				"third_party/SDL2/include/SDL_timer.h",
+				"third_party/SDL2/include/SDL_touch.h",
+				"third_party/SDL2/include/SDL_types.h",
+				"third_party/SDL2/include/SDL_version.h",
+				"third_party/SDL2/include/SDL_video.h",
+				"third_party/SDL2/include/SDL_vulkan.h",
+				"third_party/SDL2/include/begin_code.h",
+				"third_party/SDL2/include/close_code.h",
+				"/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/arm64-v8a/SDL2/include/SDL_config.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 5,
+			"component" : "Unspecified",
+			"destination" : "lib/pkgconfig",
+			"paths" : 
+			[
+				"/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/arm64-v8a/SDL2/sdl2.pc"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 6,
+			"component" : "Unspecified",
+			"destination" : "bin",
+			"paths" : 
+			[
+				"/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/arm64-v8a/SDL2/sdl2-config"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 7,
+			"component" : "Unspecified",
+			"destination" : "/usr/local/share/aclocal",
+			"paths" : 
+			[
+				"third_party/SDL2/sdl2.m4"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "SDL2",
+		"source" : "third_party/SDL2"
+	}
+}

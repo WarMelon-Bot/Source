@@ -1,0 +1,5 @@
+int drawable ic_launcher 0x7f010000
+int string app_name 0x7f020000
+int string storage_permission_message 0x7f020001
+int string storage_permission_title 0x7f020002
+int style Zeq2Theme 0x7f030000

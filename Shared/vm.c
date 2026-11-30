@@ -619,7 +619,7 @@ vm_t *VM_Create( const char *module, intptr_t (*systemCalls)(intptr_t *),
 		const char *nativeDir = Sys_AndroidNativeLibraryDir();
 		if (nativeDir && *nativeDir) {
 			char libPath[MAX_OSPATH];
-			Com_sprintf(libPath, sizeof(libPath), "%s/%s" ARCH_STRING DLL_EXT,
+			Com_sprintf(libPath, sizeof(libPath), "%s/lib%s" ARCH_STRING DLL_EXT,
 				nativeDir, module);
 			Com_Printf("Trying native game module %s\n", libPath);
 			vm->dllHandle = Sys_LoadGameDll(libPath, &vm->entryPoint, VM_DllSyscall);

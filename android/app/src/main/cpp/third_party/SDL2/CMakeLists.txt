@@ -493,8 +493,12 @@ if(USE_GCC OR USE_CLANG)
     list(APPEND EXTRA_CFLAGS "-fno-strict-aliasing")
   endif()
 
-  check_c_compiler_flag(-Wdeclaration-after-statement HAVE_GCC_WDECLARATION_AFTER_STATEMENT)
-  if(HAVE_GCC_WDECLARATION_AFTER_STATEMENT)
+  # SDL 2.0.16's Android backends intentionally use C99 declarations; the
+  # desktop C90 compatibility warning is counter-productive there.
+  if(NOT ANDROID)
+    check_c_compiler_flag(-Wdeclaration-after-statement HAVE_GCC_WDECLARATION_AFTER_STATEMENT)
+  endif()
+  if(HAVE_GCC_WDECLARATION_AFTER_STATEMENT AND NOT ANDROID)
     check_c_compiler_flag(-Werror=declaration-after-statement HAVE_GCC_WERROR_DECLARATION_AFTER_STATEMENT)
     if(HAVE_GCC_WERROR_DECLARATION_AFTER_STATEMENT)
       list(APPEND EXTRA_CFLAGS "-Werror=declaration-after-statement")
@@ -2343,7 +2347,7 @@ listtostr(EXTRA_CFLAGS _EXTRA_CFLAGS)
 set(EXTRA_CFLAGS ${_EXTRA_CFLAGS})
 
 # Compat helpers for the configuration files
-if(NOT CMAKE_HOST_WIN32)
+if(NOT CMAKE_HOST_WIN32 AND EXISTS ${SDL2_SOURCE_DIR}/build-scripts/updaterev.sh)
   # TODO: we need a Windows script, too
   execute_process(COMMAND sh ${SDL2_SOURCE_DIR}/build-scripts/updaterev.sh
     WORKING_DIRECTORY ${SDL2_BINARY_DIR})
@@ -2396,14 +2400,20 @@ Libs.private:")
   # MESSAGE(STATUS "SDL_LIBS: ${SDL_LIBS}")
   # MESSAGE(STATUS "SDL_STATIC_LIBS: ${SDL_STATIC_LIBS}")
 
-  configure_file("${SDL2_SOURCE_DIR}/sdl2.pc.in"
-    "${SDL2_BINARY_DIR}/sdl2.pc" @ONLY)
-  configure_file("${SDL2_SOURCE_DIR}/sdl2-config.in"
-    "${SDL2_BINARY_DIR}/sdl2-config")
-  configure_file("${SDL2_SOURCE_DIR}/sdl2-config.in"
-    "${SDL2_BINARY_DIR}/sdl2-config" @ONLY)
-  configure_file("${SDL2_SOURCE_DIR}/SDL2.spec.in"
-    "${SDL2_BINARY_DIR}/SDL2.spec" @ONLY)
+  if(EXISTS "${SDL2_SOURCE_DIR}/sdl2.pc.in")
+    configure_file("${SDL2_SOURCE_DIR}/sdl2.pc.in"
+      "${SDL2_BINARY_DIR}/sdl2.pc" @ONLY)
+  endif()
+  if(EXISTS "${SDL2_SOURCE_DIR}/sdl2-config.in")
+    configure_file("${SDL2_SOURCE_DIR}/sdl2-config.in"
+      "${SDL2_BINARY_DIR}/sdl2-config")
+    configure_file("${SDL2_SOURCE_DIR}/sdl2-config.in"
+      "${SDL2_BINARY_DIR}/sdl2-config" @ONLY)
+  endif()
+  if(EXISTS "${SDL2_SOURCE_DIR}/SDL2.spec.in")
+    configure_file("${SDL2_SOURCE_DIR}/SDL2.spec.in"
+      "${SDL2_BINARY_DIR}/SDL2.spec" @ONLY)
+  endif()
 endif()
 
 macro(check_add_debug_flag FLAG SUFFIX)
@@ -2734,7 +2744,7 @@ endif()
 
 ##### Uninstall target #####
 
-if(NOT TARGET uninstall)
+if(NOT TARGET uninstall AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/cmake_uninstall.cmake.in")
   configure_file(
       "${CMAKE_CURRENT_SOURCE_DIR}/cmake_uninstall.cmake.in"
       "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake"

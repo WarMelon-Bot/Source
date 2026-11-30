@@ -1,0 +1,222 @@
+{
+	"archive" : {},
+	"artifacts" : 
+	[
+		{
+			"path" : "SDL2/libSDL2main.a"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"install",
+			"add_compile_options",
+			"add_compile_definitions",
+			"add_definitions",
+			"include_directories"
+		],
+		"files" : 
+		[
+			"third_party/SDL2/CMakeLists.txt",
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2555,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 2674,
+				"parent" : 0
+			},
+			{
+				"file" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 29,
+				"parent" : 3
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 30,
+				"parent" : 3
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 1087,
+				"parent" : 0
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 281,
+				"parent" : 0
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 283,
+				"parent" : 0
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -idirafter \"/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/video/khronos\"  \"-I/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/src/hidapi/hidapi\" -Wshadow -fvisibility=hidden -fno-strict-aliasing -Wall  -fno-limit-debug-info  -fPIC"
+				},
+				{
+					"backtrace" : 4,
+					"fragment" : "-fno-strict-aliasing"
+				},
+				{
+					"backtrace" : 4,
+					"fragment" : "-Wno-implicit-function-declaration"
+				},
+				{
+					"backtrace" : 4,
+					"fragment" : "-Wno-int-conversion"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 5,
+					"define" : "ARCH_STRING=\"arm64\""
+				},
+				{
+					"backtrace" : 5,
+					"define" : "FLOATING_POINT"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "FLOAT_APPROX"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "GL_GLEXT_PROTOTYPES"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "HAVE_LRINTF"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "NO_VM_COMPILED"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "OPUS_BUILD"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "USE_ALLOCA"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "USE_CODEC_OPUS"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "USE_CODEC_VORBIS"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "USE_CODEC_WAV"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "USE_INTERNAL_JPEG"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "USE_LOCAL_HEADERS"
+				},
+				{
+					"backtrace" : 7,
+					"define" : "USING_GENERATED_CONFIG_H"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 8,
+					"path" : "/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/arm64-v8a/SDL2/include"
+				},
+				{
+					"backtrace" : 8,
+					"path" : "/home/runner/work/Source/Source/android/app/src/main/cpp/third_party/SDL2/include"
+				}
+			],
+			"language" : "C",
+			"sourceIndexes" : 
+			[
+				0
+			],
+			"sysroot" : 
+			{
+				"path" : "/usr/local/lib/android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
+			}
+		}
+	],
+	"id" : "SDL2main::@64fabd2bc978e414570d",
+	"install" : 
+	{
+		"destinations" : 
+		[
+			{
+				"backtrace" : 2,
+				"path" : "lib"
+			}
+		],
+		"prefix" : 
+		{
+			"path" : "/usr/local"
+		}
+	},
+	"name" : "SDL2main",
+	"nameOnDisk" : "libSDL2main.a",
+	"paths" : 
+	{
+		"build" : "SDL2",
+		"source" : "third_party/SDL2"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "third_party/SDL2/src/main/android/SDL_android_main.c",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "STATIC_LIBRARY"
+}

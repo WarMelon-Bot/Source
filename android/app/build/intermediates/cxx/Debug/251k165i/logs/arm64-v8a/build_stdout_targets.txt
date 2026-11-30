@@ -1,0 +1,5 @@
+ninja: Entering directory `/home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/arm64-v8a'
+[1/4] Linking C shared library /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libzeq2.so
+[2/4] Linking C shared library /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libuiarm64.so
+[3/4] Linking C shared library /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libqagamearm64.so
+[4/4] Linking C shared library /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libcgamearm64.so

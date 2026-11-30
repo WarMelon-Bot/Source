@@ -14,8 +14,8 @@
 #include <SDL.h>
 #include <SDL_system.h>
 
-#include "../../../../Shared/q_shared.h"
-#include "../../../../Shared/qcommon.h"
+#include "../../../../../Shared/q_shared.h"
+#include "../../../../../Shared/qcommon.h"
 
 /* Default location for loose, unpacked game data. */
 #define ZEQ2_LOOSE_BASEPATH "/storage/emulated/0/Download/Zeq2"

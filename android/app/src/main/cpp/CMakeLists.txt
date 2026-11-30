@@ -9,7 +9,7 @@ cmake_minimum_required(VERSION 3.22.1)
 
 project(Zeq2LiteAndroid C CXX)
 
-set(ZEQ2_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/../../../..)
+set(ZEQ2_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/../../../../..)
 set(SDL2_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/SDL2)
 set(GL4ES_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/gl4es)
 
@@ -35,6 +35,11 @@ add_compile_definitions(
     USE_CODEC_VORBIS
     USE_CODEC_OPUS
     USE_CODEC_WAV
+    OPUS_BUILD
+    HAVE_LRINTF
+    FLOATING_POINT
+    FLOAT_APPROX
+    USE_ALLOCA
 )
 
 set(ZEQ2_COMMON_DEFS
@@ -43,6 +48,11 @@ set(ZEQ2_COMMON_DEFS
     USE_CODEC_VORBIS
     USE_CODEC_OPUS
     USE_CODEC_WAV
+    OPUS_BUILD
+    HAVE_LRINTF
+    FLOATING_POINT
+    FLOAT_APPROX
+    USE_ALLOCA
 )
 
 set(ZEQ2_INCLUDES
@@ -54,12 +64,15 @@ set(ZEQ2_INCLUDES
     ${ZEQ2_ROOT}/Engine/sdl
     ${ZEQ2_ROOT}/Engine/renderer
     ${ZEQ2_ROOT}/Engine/renderercommon
+    ${ZEQ2_ROOT}/Engine/AL
     ${ZEQ2_ROOT}/Engine/jpeg-8c
     ${ZEQ2_ROOT}/Engine/libogg/include
     ${ZEQ2_ROOT}/Engine/libvorbis/include
     ${ZEQ2_ROOT}/Engine/opus/include
     ${ZEQ2_ROOT}/Engine/opus/celt
     ${ZEQ2_ROOT}/Engine/opus/silk
+    ${ZEQ2_ROOT}/Engine/opus/silk/float
+    ${ZEQ2_ROOT}/Engine/opus/src
     ${ZEQ2_ROOT}/Engine/opusfile/include
     ${SDL2_DIR}/include
 )
@@ -126,14 +139,14 @@ set(ZEQ2_CLIENT_SOURCES
     ${ZEQ2_ROOT}/Engine/client/snd_wavelet.c
     ${ZEQ2_ROOT}/Engine/client/qal.c
     ${ZEQ2_ROOT}/Engine/client/snd_openal.c
-    ${ZEQ2_ROOT}/Engine/client/sv_ccmds.c
-    ${ZEQ2_ROOT}/Engine/client/sv_client.c
-    ${ZEQ2_ROOT}/Engine/client/sv_game.c
-    ${ZEQ2_ROOT}/Engine/client/sv_init.c
-    ${ZEQ2_ROOT}/Engine/client/sv_main.c
-    ${ZEQ2_ROOT}/Engine/client/sv_net_chan.c
-    ${ZEQ2_ROOT}/Engine/client/sv_snapshot.c
-    ${ZEQ2_ROOT}/Engine/client/sv_world.c
+    ${ZEQ2_ROOT}/Engine/server/sv_ccmds.c
+    ${ZEQ2_ROOT}/Engine/server/sv_client.c
+    ${ZEQ2_ROOT}/Engine/server/sv_game.c
+    ${ZEQ2_ROOT}/Engine/server/sv_init.c
+    ${ZEQ2_ROOT}/Engine/server/sv_main.c
+    ${ZEQ2_ROOT}/Engine/server/sv_net_chan.c
+    ${ZEQ2_ROOT}/Engine/server/sv_snapshot.c
+    ${ZEQ2_ROOT}/Engine/server/sv_world.c
 )
 
 set(ZEQ2_QCOMMON_SOURCES
@@ -184,17 +197,28 @@ file(GLOB ZEQ2_RENDERER_SOURCES
     ${ZEQ2_ROOT}/Engine/renderercommon/tr_noise.c
     ${ZEQ2_ROOT}/Engine/sdl/sdl_glimp.c
     ${ZEQ2_ROOT}/Engine/sdl/sdl_gamma.c)
+# tr_subs.c provides standalone stubs only when the renderer is built as a
+# separate dlopen() module; tr_altivec.c is PowerPC-only.
+list(REMOVE_ITEM ZEQ2_RENDERER_SOURCES
+    ${ZEQ2_ROOT}/Engine/renderer/tr_subs.c
+    ${ZEQ2_ROOT}/Engine/renderer/tr_altivec.c)
 
 file(GLOB ZEQ2_JPEG_SOURCES ${ZEQ2_ROOT}/Engine/jpeg-8c/*.c)
 
 # Codecs.  The file sets mirror the Makefile's USE_INTERNAL_* options.
 file(GLOB ZEQ2_OGG_SOURCES ${ZEQ2_ROOT}/Engine/libogg/src/*.c)
 file(GLOB ZEQ2_VORBIS_SOURCES ${ZEQ2_ROOT}/Engine/libvorbis/lib/*.c)
+# libvorbis and libopus both ship an mdct.h using the same MDCT_H guard, so
+# the private vorbis include directory must only apply to vorbis sources.
+set_source_files_properties(${ZEQ2_VORBIS_SOURCES} PROPERTIES
+    COMPILE_FLAGS "-I${ZEQ2_ROOT}/Engine/libvorbis/lib")
 file(GLOB ZEQ2_OPUS_SOURCES
     ${ZEQ2_ROOT}/Engine/opus/src/*.c
     ${ZEQ2_ROOT}/Engine/opus/celt/*.c
     ${ZEQ2_ROOT}/Engine/opus/silk/*.c
     ${ZEQ2_ROOT}/Engine/opus/silk/float/*.c)
+list(REMOVE_ITEM ZEQ2_OPUS_SOURCES
+    ${ZEQ2_ROOT}/Engine/opus/celt/opus_custom_demo.c)
 file(GLOB ZEQ2_OPUSFILE_SOURCES ${ZEQ2_ROOT}/Engine/opusfile/src/*.c)
 
 add_library(zeq2 SHARED
@@ -209,18 +233,119 @@ add_library(zeq2 SHARED
     ${ZEQ2_OPUSFILE_SOURCES})
 
 target_include_directories(zeq2 PRIVATE ${ZEQ2_INCLUDES})
-target_link_libraries(zeq2 SDL2 GLESv2 EGL log m dl)
+target_link_libraries(zeq2 SDL2 GLESv2 EGL log m dl z)
 
 # ---------------------------------------------------------------------------
 # Game modules as native .so files (no ARM JIT / QVM required)
+#
+# The source lists mirror CGOBJ_, GOBJ_ and UIOBJ_ from the desktop Makefile
+# exactly (including the shared bg_* files), so every gameplay feature of the
+# PC build is present.
 # ---------------------------------------------------------------------------
-function(add_zeq2_module target source_dir module_name definition)
-    file(GLOB module_sources ${ZEQ2_ROOT}/${source_dir}/*.c)
-    add_library(${target} SHARED ${module_sources})
+set(CGAME_SOURCES
+    ${ZEQ2_ROOT}/Game/CGame/cg_main.c
+    ${ZEQ2_ROOT}/Game/Game/bg_misc.c
+    ${ZEQ2_ROOT}/Game/Game/bg_pmove.c
+    ${ZEQ2_ROOT}/Game/Game/bg_slidemove.c
+    ${ZEQ2_ROOT}/Game/Game/bg_lib.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_animations.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_animationConfig.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_consolecmds.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_draw.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_drawtools.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_effects.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_ents.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_event.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_info.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_localents.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_marks.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_players.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_playerstate.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_predict.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_servercmds.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_snapshot.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_view.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_weapons.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_auras.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_userweapons.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_beamtables.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_particlesystem.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_particlesystem_cache.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_trails.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_radar.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_weapGfxParser.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_weapGfxScanner.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_weapGfxAttributes.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_tiers.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_music.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_frameHist.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_motionblur.c
+    ${ZEQ2_ROOT}/Game/CGame/cg_syscalls.c)
+
+set(GAME_SOURCES
+    ${ZEQ2_ROOT}/Game/Game/g_main.c
+    ${ZEQ2_ROOT}/Game/Game/bg_misc.c
+    ${ZEQ2_ROOT}/Game/Game/bg_pmove.c
+    ${ZEQ2_ROOT}/Game/Game/bg_slidemove.c
+    ${ZEQ2_ROOT}/Game/Game/bg_lib.c
+    ${ZEQ2_ROOT}/Game/Game/g_active.c
+    ${ZEQ2_ROOT}/Game/Game/g_arenas.c
+    ${ZEQ2_ROOT}/Game/Game/g_client.c
+    ${ZEQ2_ROOT}/Game/Game/g_cmds.c
+    ${ZEQ2_ROOT}/Game/Game/g_combat.c
+    ${ZEQ2_ROOT}/Game/Game/g_mem.c
+    ${ZEQ2_ROOT}/Game/Game/g_misc.c
+    ${ZEQ2_ROOT}/Game/Game/g_mover.c
+    ${ZEQ2_ROOT}/Game/Game/g_session.c
+    ${ZEQ2_ROOT}/Game/Game/g_spawn.c
+    ${ZEQ2_ROOT}/Game/Game/g_svcmds.c
+    ${ZEQ2_ROOT}/Game/Game/g_target.c
+    ${ZEQ2_ROOT}/Game/Game/g_team.c
+    ${ZEQ2_ROOT}/Game/Game/g_trigger.c
+    ${ZEQ2_ROOT}/Game/Game/g_utils.c
+    ${ZEQ2_ROOT}/Game/Game/g_weapon.c
+    ${ZEQ2_ROOT}/Game/Game/g_usermissile.c
+    ${ZEQ2_ROOT}/Game/Game/g_userweapons.c
+    ${ZEQ2_ROOT}/Game/Game/g_tiers.c
+    ${ZEQ2_ROOT}/Game/Game/g_radar.c
+    ${ZEQ2_ROOT}/Game/Game/g_weapPhysParser.c
+    ${ZEQ2_ROOT}/Game/Game/g_weapPhysScanner.c
+    ${ZEQ2_ROOT}/Game/Game/g_weapPhysAttributes.c
+    ${ZEQ2_ROOT}/Game/Game/g_syscalls.c)
+
+set(UI_SOURCES
+    ${ZEQ2_ROOT}/Game/UI/ui_main.c
+    ${ZEQ2_ROOT}/Game/Game/bg_misc.c
+    ${ZEQ2_ROOT}/Game/Game/bg_lib.c
+    ${ZEQ2_ROOT}/Game/UI/ui_atoms.c
+    ${ZEQ2_ROOT}/Game/UI/ui_confirm.c
+    ${ZEQ2_ROOT}/Game/UI/ui_connect.c
+    ${ZEQ2_ROOT}/Game/UI/ui_controls2.c
+    ${ZEQ2_ROOT}/Game/UI/ui_credits.c
+    ${ZEQ2_ROOT}/Game/UI/ui_gameinfo.c
+    ${ZEQ2_ROOT}/Game/UI/ui_ingame.c
+    ${ZEQ2_ROOT}/Game/UI/ui_menu.c
+    ${ZEQ2_ROOT}/Game/UI/ui_mfield.c
+    ${ZEQ2_ROOT}/Game/UI/ui_options.c
+    ${ZEQ2_ROOT}/Game/UI/ui_playermodel.c
+    ${ZEQ2_ROOT}/Game/UI/ui_players.c
+    ${ZEQ2_ROOT}/Game/UI/ui_preferences.c
+    ${ZEQ2_ROOT}/Game/UI/ui_qmenu.c
+    ${ZEQ2_ROOT}/Game/UI/ui_serverinfo.c
+    ${ZEQ2_ROOT}/Game/UI/ui_servers2.c
+    ${ZEQ2_ROOT}/Game/UI/ui_shared.c
+    ${ZEQ2_ROOT}/Game/UI/ui_startserver.c
+    ${ZEQ2_ROOT}/Game/UI/ui_system.c
+    ${ZEQ2_ROOT}/Game/UI/ui_camera.c
+    ${ZEQ2_ROOT}/Game/UI/ui_team.c
+    ${ZEQ2_ROOT}/Game/UI/ui_syscalls.c)
+
+function(add_zeq2_module target module_name definition)
     target_include_directories(${target} PRIVATE
-        ${ZEQ2_ROOT}/${source_dir}
-        ${ZEQ2_ROOT}/Shared
+        ${ZEQ2_ROOT}/Game/CGame
         ${ZEQ2_ROOT}/Game/Game
+        ${ZEQ2_ROOT}/Game/UI
+        ${ZEQ2_ROOT}/Shared
         ${SDL2_DIR}/include)
     target_compile_definitions(${target} PRIVATE ${definition} ARCH_STRING="${ZEQ2_ARCH}")
     set_target_properties(${target} PROPERTIES
@@ -228,9 +353,14 @@ function(add_zeq2_module target source_dir module_name definition)
         PREFIX "lib"
         SUFFIX ".so"
         LIBRARY_OUTPUT_DIRECTORY "${CMAKE_LIBRARY_OUTPUT_DIRECTORY}")
-    target_link_libraries(${target} m)
+    # Game modules resolve the engine's shared helpers (COM_Parse, Q_stricmp,
+    # vector math, ...) from libzeq2.so exactly like the desktop QVM/DLL does.
+    target_link_libraries(${target} zeq2 m)
 endfunction()
 
-add_zeq2_module(cgame Game/CGame cgame CGAME)
-add_zeq2_module(qagame Game/Game qagame GAME)
-add_zeq2_module(ui Game/UI ui UI)
+add_library(cgame SHARED ${CGAME_SOURCES})
+add_zeq2_module(cgame cgame CGAME)
+add_library(qagame SHARED ${GAME_SOURCES})
+add_zeq2_module(qagame game GAME)
+add_library(ui SHARED ${UI_SOURCES})
+add_zeq2_module(ui ui UI)
