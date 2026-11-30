@@ -183,8 +183,24 @@ set(ZEQ2_SYS_SOURCES
     ${ZEQ2_ROOT}/Engine/sys/sys_autoupdater.c
     ${ZEQ2_ROOT}/Engine/sdl/sdl_input.c
     ${ZEQ2_ROOT}/Engine/sdl/sdl_snd.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/android_bridge.c
-)
+    ${CMAKE_CURRENT_SOURCE_DIR}/android_bridge.c)
+
+# Architecture-specific assembly implementations for float-to-int conversion
+# and vector snapping (qftolsse, qvmftolsse, qsnapvectorsse).
+# Include x86/x86_64 versions with SSE inline asm, and C fallbacks for ARM/ARM64.
+if(ANDROID_ABI STREQUAL "x86_64")
+    set(ZEQ2_ASM_SOURCES ${ZEQ2_ROOT}/Engine/asm/ftola.c ${ZEQ2_ROOT}/Engine/asm/snapvector.c)
+elseif(ANDROID_ABI STREQUAL "x86")
+    set(ZEQ2_ASM_SOURCES ${ZEQ2_ROOT}/Engine/asm/ftola.c ${ZEQ2_ROOT}/Engine/asm/snapvector.c)
+else()
+    # For ARM/ARM64, use C fallback via lrintf instead of inline asm
+    set(ZEQ2_ASM_SOURCES)
+    list(APPEND ZEQ2_COMMON_DEFS FORCE_LRINTF_FTOL)
+endif()
+
+if(NOT ZEQ2_ASM_SOURCES EQUAL "")
+    set(ZEQ2_SYS_SOURCES ${ZEQ2_SYS_SOURCES} ${ZEQ2_ASM_SOURCES})
+endif()
 
 file(GLOB ZEQ2_RENDERER_SOURCES
     ${ZEQ2_ROOT}/Engine/renderer/*.c

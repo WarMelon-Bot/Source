@@ -3081,19 +3081,19 @@ build CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_syscalls.
 
 
 #############################################
-# Link the shared library /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libqagamearm64.so
+# Link the shared library /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libgamearm64.so
 
-build /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libqagamearm64.so: C_SHARED_LIBRARY_LINKER__qagame_Debug CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_main.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/bg_misc.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/bg_pmove.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/bg_slidemove.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/bg_lib.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_active.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_arenas.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_client.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_cmds.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_combat.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_mem.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_misc.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_mover.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_session.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_spawn.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_svcmds.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_target.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_team.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_trigger.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_utils.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_weapon.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_usermissile.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_userweapons.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_tiers.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_radar.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_weapPhysParser.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_weapPhysScanner.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_weapPhysAttributes.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_syscalls.c.o | /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libzeq2.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libSDL2.so || /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libSDL2.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libzeq2.so
+build /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libgamearm64.so: C_SHARED_LIBRARY_LINKER__qagame_Debug CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_main.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/bg_misc.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/bg_pmove.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/bg_slidemove.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/bg_lib.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_active.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_arenas.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_client.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_cmds.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_combat.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_mem.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_misc.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_mover.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_session.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_spawn.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_svcmds.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_target.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_team.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_trigger.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_utils.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_weapon.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_usermissile.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_userweapons.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_tiers.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_radar.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_weapPhysParser.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_weapPhysScanner.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_weapPhysAttributes.c.o CMakeFiles/qagame.dir/home/runner/work/Source/Source/Game/Game/g_syscalls.c.o | /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libzeq2.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libSDL2.so || /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libSDL2.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libzeq2.so
   LANGUAGE_COMPILE_FLAGS = -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info
   LINK_FLAGS = -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments
   LINK_LIBRARIES = /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libzeq2.so  -lm  /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libSDL2.so  -lGLESv2  -lEGL  -llog  -lm  -ldl  -lz  -Wl,-rpath-link,/home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a -latomic -lm
   OBJECT_DIR = CMakeFiles/qagame.dir
   POST_BUILD = :
   PRE_LINK = :
-  SONAME = libqagamearm64.so
+  SONAME = libgamearm64.so
   SONAME_FLAG = -Wl,-soname,
-  TARGET_FILE = /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libqagamearm64.so
-  TARGET_PDB = qagamearm64.so.dbg
+  TARGET_FILE = /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libgamearm64.so
+  TARGET_PDB = gamearm64.so.dbg
 
 # =============================================================================
 # Object build statements for SHARED_LIBRARY target ui
@@ -5565,15 +5565,15 @@ build libSDL2main.a: phony SDL2/libSDL2main.a
 
 build libcgamearm64.so: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libcgamearm64.so
 
-build libhidapi.so: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libhidapi.so
+build libgamearm64.so: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libgamearm64.so
 
-build libqagamearm64.so: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libqagamearm64.so
+build libhidapi.so: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libhidapi.so
 
 build libuiarm64.so: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libuiarm64.so
 
 build libzeq2.so: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libzeq2.so
 
-build qagame: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libqagamearm64.so
+build qagame: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libgamearm64.so
 
 build ui: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libuiarm64.so
 
@@ -5587,7 +5587,7 @@ build zeq2: phony /home/runner/work/Source/Source/android/app/build/intermediate
 #############################################
 # Folder: /home/runner/work/Source/Source/android/app/.cxx/Debug/251k165i/arm64-v8a
 
-build all: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libzeq2.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libcgamearm64.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libqagamearm64.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libuiarm64.so
+build all: phony /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libzeq2.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libcgamearm64.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libgamearm64.so /home/runner/work/Source/Source/android/app/build/intermediates/cxx/Debug/251k165i/obj/arm64-v8a/libuiarm64.so
 
 # =============================================================================
 
