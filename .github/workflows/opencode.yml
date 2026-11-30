@@ -29,11 +29,11 @@ jobs:
 
       - name: Sign in to OpenCode
         env:
-          AUDIENCE: https://opencode.ai/console
+          AUDIENCE: https://opencode.ai
         run: |
           oidc=$(curl -sSf --oauth2-bearer "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE" | jq -r .value)
-          token=$(curl -sSf https://opencode.ai/console/auth/oauth/token \
+          token=$(curl -sSf https://opencode.ai/auth/oauth/token \
             -d grant_type=urn:ietf:params:oauth:grant-type:token-exchange \
             -d subject_token_type=urn:ietf:params:oauth:token-type:jwt \
             -d client_id=sk_068659f8-6188-4615-b89b-8e7d6b49d2e4 \
@@ -41,7 +41,70 @@ jobs:
           echo "::add-mask::$token"
           echo "OPENCODE_API_KEY=$token" >> "$GITHUB_ENV"
 
-      - name: Run OpenCode Agent
-        uses: anomalyco/opencode/github@latest
+      - name: Install OpenCode CLI
+        run: |
+          curl -fsSL https://opencode.ai | bash
+          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+
+      - name: Run OpenCode with Automatic Free-Model Fallback
         env:
           OPENCODE_API_KEY: ${{ env.OPENCODE_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MODELS=(
+            "opencode/big-pickle"
+            "opencode/deepseek-v4.1-flash-free"
+            "opencode/mimo-v2.6-flash-free"
+            "opencode/nemotron-3.5-lightning-free"
+            "opencode/beam-free"
+            "opencode/flint-40b-free"
+            "opencode/hy4-flash-free"
+            "opencode/tidepool-alpha-free"
+            "opencode/seaglass-alpha-free"
+            "opencode/iceman-free"
+          )
+
+          # Configure git identity so OpenCode can commit & push progress between fallbacks
+          git config user.name "opencode-bot"
+          git config user.email "opencode-bot@users.noreply.github.com"
+
+          BRANCH="opencode/android-port"
+          git checkout -B "$BRANCH"
+
+          for CURRENT_MODEL in "${MODELS[@]}"; do
+            echo "===================================================="
+            echo "Attempting run with MODEL=$CURRENT_MODEL"
+            echo "===================================================="
+
+            export MODEL="$CURRENT_MODEL"
+
+            set +e
+            opencode github run 2>&1 | tee /tmp/opencode_run.log
+            EXIT_CODE=${PIPESTATUS[0]}
+            set -e
+
+            # Commit any partial file edits made before hitting a limit so the next model continues from where this one stopped
+            if [[ -n $(git status --porcelain) ]]; then
+              git add -A
+              git commit -m "chore(android): progress from $CURRENT_MODEL" || true
+              git push -u origin "$BRANCH" --force-with-lease || true
+            fi
+
+            # Check if the run failed due to rate limits, token/context limits, or unavailable model
+            if grep -Eqi "429|rate.?limit|quota|token.?limit|context.?length|exceeded|model_not_found|overloaded|503|504" /tmp/opencode_run.log; then
+              echo "Limit or availability error hit on $CURRENT_MODEL. Cycling to next free model..."
+              sleep 5
+              continue
+            fi
+
+            if [ "$EXIT_CODE" -eq 0 ]; then
+              echo "Completed successfully using $CURRENT_MODEL!"
+              exit 0
+            else
+              echo "Non-limit error (exit code $EXIT_CODE) on $CURRENT_MODEL, trying next model..."
+              sleep 3
+            fi
+          done
+
+          echo "All free models in the rotation were exhausted."
+          exit 1
