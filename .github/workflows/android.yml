@@ -17,13 +17,29 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Locate Android Project Directory
+        id: locate
+        run: |
+          if [ -f "android/gradlew" ] || [ -f "android/build.gradle" ] || [ -f "android/build.gradle.kts" ]; then
+            echo "dir=android" >> "$GITHUB_OUTPUT"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          elif [ -f "gradlew" ] || [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No Android Gradle project found yet. Run the OpenCode Agent workflow first to generate the Android port."
+          fi
+
       - name: Set up JDK 17
+        if: steps.locate.outputs.found == 'true'
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
 
       - name: Install Android NDK, CMake, and Platform Tools
+        if: steps.locate.outputs.found == 'true'
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install \
@@ -33,19 +49,23 @@ jobs:
             "build-tools;34.0.0"
 
       - name: Setup Gradle
+        if: steps.locate.outputs.found == 'true'
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Grant Execute Permission for Gradlew
-        working-directory: ./android
-        run: chmod +x gradlew
-
       - name: Build Debug APK
-        working-directory: ./android
-        run: ./gradlew assembleDebug --stacktrace
+        if: steps.locate.outputs.found == 'true'
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: |
+          if [ ! -f "./gradlew" ]; then
+            gradle wrapper --gradle-version 8.7
+          fi
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload Zeq2-Lite Debug APK
+        if: steps.locate.outputs.found == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: Zeq2-Lite-Android-Debug
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: "**/build/outputs/apk/debug/*.apk"
           retention-days: 14
